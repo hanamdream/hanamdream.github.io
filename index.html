@@ -214,8 +214,8 @@ section>h2,.hd{margin-bottom:12px}section>:last-child{margin-bottom:0}textarea{d
 .go{min-height:56px;padding-bottom:2px}.bar .go{min-height:48px;padding-bottom:2px}.bar .w>div:has(>.sub:first-child){transform:translateY(-2.5px)}.bar .w>div:has(>b:first-child){transform:translateY(1px)}
 .sw button:last-child{justify-self:end}.mx>:last-child{margin-bottom:0}.sl.adm1{min-height:65px}.mr>span,.mx summary>span{letter-spacing:-.02em}
 @media(min-width:351px) and (max-width:380px){.mx.at{font-size:15px}.mx.at .mr,.mx.at summary{grid-template-columns:58px repeat(3,minmax(0,1fr)) minmax(0,1.15fr) 72px;gap:0 2px}.mx.at .mt{grid-template-columns:48px repeat(3,minmax(0,1fr)) minmax(0,1.15fr) 72px}.mx.at em{font-size:13px}}
-@media(max-width:350px){.mx summary::after{right:1px;width:7px;height:7px}}
-.cls .seg,.box .seg{background:var(--bg)}.nb+.nb{margin-top:12px}.np td,.in2>table tr:last-child td{border-bottom:0}.pb{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 0 8px}.mx.at .mn{font-size:13px}
+@media(max-width:350px){.adminb{right:12px}.mx summary::after{right:1px;width:7px;height:7px}}
+.cls .seg,.box .seg{background:var(--bg)}.nb+.nb{margin-top:12px}.nb.own{background:var(--ink);color:var(--bg)}.nb.late{background:#ffcfc9;color:#141414}.np td,.in2>table tr:last-child td{border-bottom:0}.pb{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 0 8px}.mx.at .mn{font-size:13px}
 .fx{table-layout:fixed}.fx .te{white-space:normal;font-size:13px}.fx td{vertical-align:top}
 </style></head><body>
 <div id="app"></div><div id="give" hidden></div><div id="toast" role="status"></div>
@@ -750,20 +750,20 @@ V.year=()=>{const y=S.yy,[Q,w]=Y(y,'연간 보고서');if(!Q)return w;const ix=Q
 <section><h2>헌금 누적</h2>${offT(i=>st(all,'m',r=>F.off(r,i)).cum,st(all,'m',F.off).cum)}</section>
 <section><h2>재적</h2><table><thead><tr><th></th><th>연초</th><th>현재</th><th>증감</th></tr></thead><tbody>${rs('학생',F.kidR)}${rs('교사',F.teaR)}</tbody></table></section>${prev}
 <section><h2>2부순서·특별활동</h2>${events}</section><button class="go" data-act="xly">통계 다운로드</button></div></main>`};
-/* 교역자는 관리자로 등록한다. p는 예전에 넣은 교역자 이름이 남아 있을 때 보여 주고 빼는 데만 쓴다. */
+/* 부장(p)은 부서에 한 번 등록하면 그 부서 모든 부의 서기일지와 회계일지를 연다. 관리자는 아니다. 교역자는 관리자로 등록한다. */
 /* 권한 관리: 자리마다 이름을 더하고 뺀다. 누를 때마다 바로 저장된다. */
-const KIND={c:'서기',m:'회계',p:'교역자'},slot=(u,k)=>k==='p'?uById[u].dept+'|p':u+'|'+k,slotName=k=>{const [x,r]=k.split('|');return (r==='p'?dById[x]:uById[x]).name+' '+KIND[r]},list=v=>(v||'').split(',').map(x=>x.trim()).filter(Boolean);
+const KIND={c:'서기',m:'회계',p:'부장'},slot=(u,k)=>k==='p'?uById[u].dept+'|p':u+'|'+k,slotName=k=>{const [x,r]=k.split('|');return (r==='p'?dById[x]:uById[x]).name+' '+KIND[r]},list=v=>(v||'').split(',').map(x=>x.trim()).filter(Boolean);
 const add={u:UNITS[0].id,k:'c',n:'',text:'',an:'',at:'',ar:null,arm:'',pw:'',read:null};
 V.codes=()=>{const T='권한 관리';if(!who)return fetchTo({a:'roles'},x=>who=x,'codes',T);if(who.fail)return failed(T,'admin','',who.fail);
  const W=who.who,nm=(k,n)=>{const id=k+'|'+n,on=add.arm===id;return `<button class="line nm${on?' arm':''}" data-act="nameDel" data-k="${k}" data-nm="${esc(n)}" aria-label="${esc(n)} ${on?'빼기 확인':'빼기'}">${esc(n)}<span>${on?'뺄까요?':'빼기'}</span></button>`},
- row=(k,l)=>{const v=list(W[k]);return `<div class="sl"><b>${l}</b><div>${v.map(n=>nm(k,n)).join('')||'<span class="dn">비어 있음</span>'}</div><button class="line" data-act="slot" data-k="${k}" aria-label="${slotName(k)} 추가">추가</button></div>`},
+ row=(k,l)=>{const v=list(W[k]);return `<div class="sl"><b>${l}</b><div>${v.map(n=>nm(k,n)).join('')||`<span class="${k.endsWith('|p')?'te':'dn'}">비어 있음</span>`}</div><button class="line" data-act="slot" data-k="${k}" aria-label="${slotName(k)} 추가">추가</button></div>`},
  need=d=>Calc.units(d.id).flatMap(u=>[u.id+'|c',u.id+'|m']).filter(k=>!list(W[k]).length).length;
  return head(T,'','admin')+`<main><div class="w">
-<section class="box" id="addbox"><h2>권한 추가</h2><select id="add-u" aria-label="부서와 부">${UNITS.map(u=>`<option value="${u.id}"${add.u===u.id?' selected':''}>${u.name}</option>`).join('')}</select>
-<div class="seg" style="margin:10px 0">${['c','m'].map(k=>[k,KIND[k]]).map(([k,t])=>`<button data-act="kind" data-v="${k}" aria-pressed="${add.k===k}">${t}</button>`).join('')}</div>
+<section class="box" id="addbox"><h2>권한 추가</h2><select id="add-u" aria-label="부서와 부">${(add.k==='p'?D.map(d=>[Calc.units(d.id)[0].id,d.name,uById[add.u].dept===d.id]):UNITS.map(u=>[u.id,u.name,add.u===u.id])).map(([v,t,on])=>`<option value="${v}"${on?' selected':''}>${t}</option>`).join('')}</select>
+<div class="seg" style="margin:10px 0">${['c','m','p'].map(k=>[k,KIND[k]]).map(([k,t])=>`<button data-act="kind" data-v="${k}" aria-pressed="${add.k===k}">${t}</button>`).join('')}</div>
 <input id="add-n" data-add="n" value="${esc(add.n)}" placeholder="이름" aria-label="이름" maxlength="40" autocomplete="off"><button class="go" style="margin-top:12px" data-act="nameAdd">추가</button></section>
-<section>${D.map(d=>{const x=need(d);return dt('k'+d.id,0,`<b><i class="dot" style="background:${d.p}"></i>${d.name}</b><span class="${x?'dn':'up'}">${x?`빈 자리 ${x}`:'모두 등록'}</span>`,(list(W[d.id+'|p']).length?`<div class="sl"><b>교역자</b><div>${list(W[d.id+'|p']).map(n=>nm(d.id+'|p',n)).join('')}</div></div>`:'')+Calc.units(d.id).map(u=>row(u.id+'|c',(u.part?u.part+'부 ':'')+'서기')+row(u.id+'|m',(u.part?u.part+'부 ':'')+'회계')).join(''),'lv')}).join('')}</section>
-<section>${dt('bulk',0,'<b>서기·회계 명단 붙여 넣기</b><span></span>',`<textarea id="bulk" data-add="text" rows="6" aria-label="명단" placeholder="영아부 1부 서기 가나다 회계 라마바&#10;영아부 2부 사아자 차카타">${esc(add.text)}</textarea><button class="line" style="width:100%;margin-top:8px" data-act="bulk">읽어 보기</button><div id="bulkmsg" role="status" style="margin-top:12px">${add.read?bulkView(W):''}</div>`)}</section>
+<section>${D.map(d=>{const x=need(d);return dt('k'+d.id,0,`<b><i class="dot" style="background:${d.p}"></i>${d.name}</b><span class="${x?'dn':'up'}">${x?`빈 자리 ${x}`:'모두 등록'}</span>`,row(d.id+'|p','부장')+Calc.units(d.id).map(u=>row(u.id+'|c',(u.part?u.part+'부 ':'')+'서기')+row(u.id+'|m',(u.part?u.part+'부 ':'')+'회계')).join(''),'lv')}).join('')}</section>
+<section>${dt('bulk',0,'<b>명단 붙여 넣기</b><span></span>',`<textarea id="bulk" data-add="text" rows="6" aria-label="명단" placeholder="영아부 1부 서기 가나다 회계 라마바&#10;영아부 2부 사아자 차카타">${esc(add.text)}</textarea><button class="line" style="width:100%;margin-top:8px" data-act="bulk">읽어 보기</button><div id="bulkmsg" role="status" style="margin-top:12px">${add.read?bulkView(W):''}</div>`)}</section>
 <section><h2>관리자</h2>
 ${who.admins.map(a=>`<div class="sl adm1"><b>${esc(a.name)}</b><span class="pair">${who.top||a.id===who.me?`<button class="line" data-act="pwOpen" data-id="${a.id}">패스워드 변경</button>`:''}${who.top?`<button class="line nm${add.arm==='a'+a.id?' arm':''}" data-act="admDel" data-id="${a.id}">${add.arm==='a'+a.id?'뺄까요?':'빼기'}</button>`:''}</span>${add.pw===a.id?`<div class="np"><input id="npw" type="password" autocomplete="new-password" maxlength="40" placeholder="새 패스워드" aria-label="새 패스워드"><button class="go" data-act="pwSave" data-id="${a.id}">바꾸기</button></div>`:''}</div>`).join('')}
 ${dt('newadm',0,'<b>관리자 추가</b><span></span>',`<input id="an" data-add="an" value="${esc(add.an)}" placeholder="이름" aria-label="관리자 이름" maxlength="40" autocomplete="off" style="margin-bottom:10px"><input id="ap" type="password" placeholder="패스워드" aria-label="패스워드" maxlength="40" autocomplete="new-password" style="margin-bottom:10px"><button class="go" data-act="admAdd">관리자 추가</button>`)}
@@ -791,18 +791,18 @@ V.note=()=>{if(!note)return fetchTo({a:'notice'},x=>note={t:x.t,until:x.until||n
 <section><h2>언제까지 띄울까요?</h2><div class="two pk">${B(a,'이번 주일')}${B(b,'다음 주일')}</div><button class="line pk1" style="width:100%" data-act="until" data-o="1" aria-pressed="${!!note.o}">다른 주일 고르기</button>${note.o?`<select id="until" aria-label="다른 주일" style="margin-top:10px">${Array.from({length:26},(_,i)=>Calc.add(b,7*(i+1))).map(d=>`<option value="${d}"${note.until===d?' selected':''}>${d.slice(0,4)}년 ${md(d)}</option>`).join('')}</select>`:''}</section>
 <button class="go" data-act="saveNote">${note.live?'수정하기':'띄우기'}</button>${note.live?'<button class="line" style="width:100%;margin-top:12px" data-act="offNote">공지 내리기</button>':''}</div></main>`};
 /* 주일(성탄주일 포함)마다 저절로 뜨는 안내. 마감 시각이 지나면 문구가 바뀐다. 관리자가 쓴 공지는 그 위에 따로 보이고, 일지 마감을 적은 공지만 겹치지 않게 숨긴다 */
-const noticeBox=()=>{const n=store.get('notice'),d=today(),on=Calc.isDay(d)&&d>=START,sq=x=>x.replace(/\s/g,''),own=n&&n.t&&n.until>=d&&!(on&&/일지/.test(n.t)&&new RegExp('(^|[^0-9])'+sq(Calc.lateAt()).slice(2)).test(sq(n.t))),B=t=>`<div class="nb">${t}</div>`;return(own?B(esc(n.t)):'')+(on?B(over(d)?'아직 안 낸 일지는 지금 내 주세요.':`오늘 ${Calc.lateAt()}까지 일지를 내 주세요.`):'')};
+const noticeBox=()=>{const n=store.get('notice'),d=today(),on=Calc.isDay(d)&&d>=START,sq=x=>x.replace(/\s/g,''),own=n&&n.t&&n.until>=d&&!(on&&/일지/.test(n.t)&&new RegExp('(^|[^0-9])'+sq(Calc.lateAt()).slice(2)).test(sq(n.t))),B=(t,k)=>`<div class="nb ${k}">${t}</div>`;return(own?B(esc(n.t),'own'):'')+(on?(over(d)?B('아직 안 낸 일지는 지금 내 주세요.','late'):B(`오늘 ${Calc.lateAt()}까지 일지를 내 주세요.`,'')):'')};
 setInterval(()=>{const b=$('#nbox'),h=b&&noticeBox();if(b&&b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}},15e3);
 /* 명단 붙여 넣기. 표를 복사하면 칸이 탭으로 나뉜다. 읽은 이름은 보여 주기만 하고, 저장은 사람이 누른다. */
-const ROLE={교역자:'p',전도사:'p',목사:'p',서기:'c',회계:'m'};
+const ROLE={교역자:'a',전도사:'a',목사:'a',부장:'p',서기:'c',회계:'m'};
 const readNames=text=>{const out={},bad=[],pas=[];let dept='',part=0,cols=null;
- const role=s=>ROLE[s.replace(/\s|선생님|이름/g,'')]||'',put=(k,v)=>{v=v.split(/[,，\/·]/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);if(k==='p')v.forEach(x=>pas.includes(x)||pas.push(x));else if(v.length)(out[k]??=[]).push(...v)};
+ const role=s=>ROLE[s.replace(/\s|선생님|이름|님/g,'')]||'',put=(k,v)=>{v=v.split(/[,，\/·]/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);if(k==='a')v.forEach(x=>pas.includes(x)||pas.push(x));else if(v.length)(out[k]??=[]).push(...v)};
  text.split(/\r?\n/).forEach(raw=>{if(!raw.trim())return;const tab=raw.includes('\t');let c=raw.split(tab?'\t':/[\s:]+/).map(x=>x.trim());if(!tab)c=c.filter(Boolean);
   if(c.filter(x=>role(x)).length>1&&!c.some(x=>/^(영아|유아|유치|유년|초등|소년|중등|고등)/.test(x))){cols=c.map(role);return}
   let line=[],names=[],seen=0;c.forEach((x,i)=>{let m=x.match(/^(영아|유아|유치|유년|초등|소년|중등|고등)\s*부?\s*(?:([1-3])\s*부?)?$/);if(m){const d=D.find(y=>y.name.startsWith(m[1]));if(d.id!==dept||m[2])part=0;dept=d.id;if(m[2])part=+m[2];seen=1;return}
    m=x.match(/^([1-3])\s*부$/);if(m){part=+m[1];seen=1;return}if(x)names.push([i,x])});
   if(!dept||!names.length){if(names.length||!seen)bad.push(raw.trim());return}
-  const d=dById[dept],u=d.parts>1?(part&&part<=d.parts?dept+'-'+part:''):dept,key=k=>k==='p'?'p':u?u+'|'+k:'';
+  const d=dById[dept],u=d.parts>1?(part&&part<=d.parts?dept+'-'+part:''):dept,key=k=>k==='a'?'a':k==='p'?dept+'|p':u?u+'|'+k:'';
   const lab=names.some(([,x])=>role(x));if(lab){let k='';names.forEach(([,x])=>{if(role(x))k=role(x);else line.push([k,x])})}
   else if(cols&&tab)names.forEach(([i,x])=>line.push([cols[i],x]));
   else if(u&&names.length<=2)names.forEach(([,x],i)=>line.push([i?'m':'c',x]));
@@ -876,7 +876,7 @@ const act={
  out(){S.adm='';S.top=0;gateMsg.adm='';Object.keys(years).forEach(y=>delete years[y]);who=ready=note=null;go('home')},
  gateTop(){S.top=!S.top;gateMsg.adm='';draw();$(S.top?'#acode':'#aname').focus()},
  kind(e){add.k=e.v;draw()},
- slot(e){const [x,k]=e.k.split('|');add.k=k;add.u=x;draw();$('#addbox').scrollIntoView();$('#add-n').focus({preventScroll:true})},
+ slot(e){const [x,k]=e.k.split('|');add.k=k;add.u=k==='p'?Calc.units(x)[0].id:x;draw();$('#addbox').scrollIntoView();$('#add-n').focus({preventScroll:true})},
  nameAdd(e,b){const k=slot(add.u,add.k),v=list(who.who[k]),n=list(add.n);if(!n.length)return toast('이름을 적어 주세요.');if(n.every(x=>v.includes(x)))return toast('이미 등록된 이름입니다.');saveWho(b,{[k]:[...new Set([...v,...n])].join(', ')},{t:`${slotName(k)}에 ${n.join(', ')} 님을 추가했습니다.`,ok:()=>add.n=''})},
  nameDel(e,b){const id=e.k+'|'+e.nm;if(add.arm!==id){add.arm=id;return draw()}saveWho(b,{[e.k]:list(who.who[e.k]).filter(x=>x!==e.nm).join(', ')},{t:`${slotName(e.k)}에서 ${e.nm} 님을 뺐습니다.`})},
  bulk(){const r=readNames(add.text);if(!Object.keys(r.out).length)return toast('읽을 수 있는 이름이 없습니다. 부서와 부를 함께 적어 주세요.');add.read=r;draw()},
