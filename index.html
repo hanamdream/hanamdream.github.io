@@ -46,21 +46,26 @@ main{padding:24px 0 48px}
 .note{font-size:14px;color:var(--sub);margin-top:20px}
 section{margin-bottom:34px}section>h2{margin-bottom:10px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-input,select,textarea{width:100%;min-height:48px;border:1.5px solid var(--edge);border-radius:4px;background:var(--field);padding:8px 12px;font-size:17px;color:var(--ink);-webkit-appearance:none;appearance:none}
+input,select,textarea{width:100%;min-height:48px;border:1.5px solid var(--edge);border-radius:0;background:var(--field);padding:8px 12px;font-size:17px;color:var(--ink);-webkit-appearance:none;appearance:none}
 input[type=date]{display:block;text-align:left}
 input[type=checkbox]{width:24px;min-height:24px;height:24px;-webkit-appearance:auto;appearance:auto;accent-color:var(--ink);flex:none;margin:0;padding:0}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);background-size:7px 7px;background-position:right 19px center,right 12px center;background-repeat:no-repeat;padding-right:36px}
 .f{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:10px;margin-bottom:8px}
 .f label{font-size:16px;font-weight:500}
 /* 인원표 */
-.n{display:grid;grid-template-columns:minmax(0,1fr) 108px 108px;gap:8px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.n.top{border:0;padding:0 0 4px;color:var(--sub);font-size:15px}.n.top span:not(:first-child){padding-left:16px}
-.n b{font-weight:600;overflow-wrap:anywhere}.te{display:block;font-weight:400;font-size:14px;line-height:1.35;color:var(--sub)}.cls{border-top:1px solid var(--line);padding:14px 0}.cls .f{grid-template-columns:44px minmax(0,1fr)}.f3{display:grid;grid-template-columns:44px minmax(0,1fr) 18px minmax(0,1fr) 18px 44px;gap:6px;align-items:center;font-size:16px}.f3 input{text-align:center;padding:4px}.f3 button{height:48px;color:var(--down);font-size:15px;font-weight:500}.f3 label,.f3 b{font-weight:500}.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.pick [aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
-.q{display:flex;align-items:center;gap:6px}.q input{width:62px;text-align:center;font-size:20px;font-weight:600;padding:4px;flex:none}.q span{color:var(--sub);font-size:15px;white-space:nowrap}
+.n{display:grid;grid-template-columns:minmax(0,1fr) 34px 58px 58px 34px;gap:8px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);text-align:center}.by .n{grid-template-columns:minmax(0,1fr) 28px 50px 50px 50px 30px;gap:8px 7px}
+.n>:first-child{text-align:left}.n.t>:first-child{grid-column:1/3}.n.top{border:0;padding:0 0 4px;color:var(--sub);font-size:14px;line-height:1.25;align-items:end}.n>i{font-style:normal;font-size:18px}.n>i:last-of-type{font-weight:600}
+.n b{font-weight:600;overflow-wrap:anywhere}.n input.bad{border-color:var(--down);box-shadow:0 0 0 2px var(--down)}::placeholder{color:var(--sub);opacity:1}
+.sumr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-top:2px solid var(--ink);padding-top:10px}.sumr span{font-size:15px;color:var(--sub);white-space:nowrap}.sumr b{font-size:20px;color:var(--ink);margin-left:6px}
+.nl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;margin-bottom:8px}.nl.top{color:var(--sub);font-size:14px;margin:6px 0 4px}.nl span{overflow-wrap:anywhere}
+.mo{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:10px;margin-bottom:8px}.mo label{font-size:16px;font-weight:500}.mo.os{border-top:2px solid var(--ink);padding-top:12px;margin-top:14px}.mo.os b:last-child{text-align:right;font-size:22px;padding-right:12px}
+.ps{table-layout:fixed;overflow-wrap:anywhere}.ps td:not(:first-child),.ps th:not(:first-child){width:14%;padding-left:0}
+.te{display:block;font-weight:400;font-size:14px;line-height:1.35;color:var(--sub)}.cls{border-top:1px solid var(--line);padding:14px 0}.cls .f{grid-template-columns:44px minmax(0,1fr)}.f3{display:grid;grid-template-columns:44px minmax(0,1fr) 18px minmax(0,1fr) 18px 44px;gap:6px;align-items:center;font-size:16px}.f3 input{text-align:center;padding:4px}.f3 button{height:48px;color:var(--down);font-size:15px;font-weight:500}.f3 label,.f3 b{font-weight:500}.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.pick [aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.q input{text-align:center;font-size:20px;font-weight:600;padding:4px}
 .hint{font-size:14px;line-height:1.45;color:var(--sub)}
 .pair{display:flex;gap:6px;flex:none}.px{display:grid;grid-template-columns:56px 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px;font-size:16px}.team{display:flex;justify-content:space-between;padding:20px 26px 8px 0;font-size:19px}.team:first-of-type{padding-top:4px}.ends{display:flex;justify-content:space-between;color:var(--sub);font-size:14px;margin-top:4px}.log td{padding:9px 2px;vertical-align:top;font-size:14px}.log th{padding:6px 2px;vertical-align:bottom}
-.alert{border-left:6px solid var(--down)}.dot{display:inline-block;width:14px;height:14px;margin-right:8px}.rd{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.rd b{font-size:17px}.nb{background:#FFD23F;color:#1c1a27;padding:12px 16px;margin-top:18px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}.pk .line{min-height:64px;line-height:1.35}.pk{margin-bottom:10px}.pk [aria-pressed=true],.pk1[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
-.warn{color:var(--down);font-size:15px}.n .warn{grid-column:1/-1}
+.alert{border-left:6px solid var(--down)}.dot{display:inline-block;width:14px;height:14px;margin-right:8px}.rd{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.rd b{font-size:17px}.nb{background:#FFD23F;color:#1c1a27;padding:12px 16px;margin-top:18px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}.pk .line{min-height:64px;line-height:1.35}.pk{margin-bottom:10px}.pk [aria-pressed=true],.pk1[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--ink);border-color:var(--ink);font-weight:700}
+.warn{color:var(--down);font-size:15px}.n .warn{grid-column:1/-1;text-align:left}
 input.bad{border-color:var(--down);box-shadow:0 0 0 2px var(--down)}
 .bar{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--ink);padding:10px 0 14px;z-index:3}
 .bar .w{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:12px;align-items:center}
@@ -94,27 +99,29 @@ ul{list-style:none;margin:0;padding:0}li{padding:9px 0;border-top:1px solid var(
 pre{white-space:pre-wrap;font:inherit;font-size:16px;margin:0;background:var(--soft);padding:14px 16px}
 .ed{display:grid;grid-template-columns:minmax(0,1fr) 62px 62px 44px;gap:8px;margin-bottom:8px;align-items:center}.ed input{padding:4px 8px}.ed .c{text-align:center}.ed .sub{text-align:center}.ed .sub:first-child{text-align:left}
 .ed button{height:48px;color:var(--down);font-size:15px;font-weight:500}
-.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 44px;gap:8px;margin-bottom:8px}.ab button{color:var(--down);font-size:15px}
+.ab input:nth-child(2){grid-row:2;grid-column:1/-1}.ab{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}.ab button{color:var(--down);font-size:15px}
 .chk{display:flex;gap:10px;align-items:center;min-height:48px;margin:6px 0 10px}
 #toast{position:fixed;left:20px;right:20px;bottom:96px;max-width:600px;margin:0 auto;background:#1c1a27;color:#fff;padding:14px 18px;font-weight:500;z-index:9;display:none;border:1px solid #fff}
 
 .load{padding:48px 0;text-align:center;color:var(--sub)}.load::before{content:"";display:block;width:28px;height:28px;margin:0 auto 14px;border:3px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.load::before{animation-duration:3s}}
 .go:disabled{opacity:.55}.line:disabled{opacity:.45}
-td,summary .s{overflow-wrap:anywhere}@media(max-width:350px){.n{grid-template-columns:minmax(0,1fr) 88px 88px;gap:8px 6px}.q input{width:50px}.n.top span:not(:first-child){padding-left:12px}}
+td:first-child,summary .s{overflow-wrap:anywhere}td:not(:first-child){white-space:nowrap}td:last-child,th:last-child{padding-right:0}@media(max-width:350px){.n{grid-template-columns:minmax(0,1fr) 28px 50px 50px 30px;gap:8px 7px}.by .n{grid-template-columns:minmax(0,1fr) 24px 44px 44px 44px 26px;gap:8px 5px}.ps td:not(:first-child),.ps th:not(:first-child){width:15.5%;font-size:14px;letter-spacing:-.02em}.by .q input{font-size:17px;padding:4px 2px}.sumr span{font-size:14px}.sumr b{font-size:17px;margin-left:4px}.mo .won input{padding-left:4px}}
 .sl{display:grid;grid-template-columns:86px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.sl>div:not(.np){display:flex;flex-wrap:wrap;gap:6px}.sl.adm1{grid-template-columns:1fr auto}.sl .np{grid-column:1/-1;display:grid;grid-template-columns:1fr 100px;gap:8px}.sl .line,.sl .go{padding-left:12px;padding-right:12px}
 .nm span{color:var(--sub);margin-left:8px;font-size:14px}.nm.arm,.nm.arm span{color:var(--down);border-color:var(--down)}
 #give:not([hidden]){position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:9}#give>div{background:var(--bg);width:100%;max-width:480px;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}#give p{margin:6px 0 18px}#give .line{width:100%;margin-top:10px}
-.nb1{text-align:left;font:inherit;color:inherit;min-height:44px;width:100%;overflow-wrap:anywhere;text-decoration:underline dotted;text-underline-offset:4px}.nb1 .te{text-decoration:none;display:block}.edc{margin:10px 0}
+.nb1{text-align:left;font:inherit;color:inherit;min-height:44px;width:100%;overflow-wrap:anywhere;text-decoration:underline dotted;text-underline-offset:4px}.nb1 .te{display:inline-block;width:100%}.edc{margin:10px 0}.edc .f{grid-template-columns:44px minmax(0,1fr)}
 .grab{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}.gr{display:flex;align-items:center;gap:8px;min-height:44px}.gr i{width:16px;height:11px;border-top:2px solid var(--sub);border-bottom:2px solid var(--sub);position:relative}.gr i:after{content:'';position:absolute;left:0;right:0;top:2.5px;border-top:2px solid var(--sub)}[data-row]{transition:transform .15s}[data-row].drag{transition:none;position:relative;z-index:3;background:var(--soft);box-shadow:0 4px 16px #0004}
 @media(prefers-reduced-motion:reduce){[data-row]{transition:none}}
+.quiet{width:100%;margin-top:12px}.need{color:var(--sub)}
+@media(max-width:359px){.bar b{font-size:19px}.bar .w{grid-template-columns:minmax(0,1fr) 108px}}
 .logo{display:block;margin:0 0 14px}
 </style></head><body>
 <div id="app"></div><div id="give" hidden></div><div id="toast" role="status"></div>
 <script>/*API_URL*/var API_URL='https://script.google.com/macros/s/AKfycbxg_0pY7lxmXe3Yg13My8fasOCyFetmBhaBfeHsgeKSgSpADqmN8LG9kW47e6lIWwK5rw/exec';
 /* 합산 계산. 서버(시트 통계 탭)와 화면(앱 보고서)이 이 파일 하나를 같이 쓴다.
    기록 하나(rec): {u:일지, d:'2027-01-03', c:서기제출, m:회계제출,
-     k:[남재적,여재적,남출석,여출석] 학생, t:[같음] 교사, p:[아빠,엄마], n:[새친구남,여], o:[헌금 6개],
-     ev:2부순서·특별활동, memo:특이사항, abs:[{n,r}]}
+     k:[남재적,여재적,남출석,여출석] 학생, t:[같음] 교사, p:[부모] 영아부 반마다 적은 수의 합, n:[새친구남,여], o:[헌금 6개],
+     ev:2부순서·특별활동, memo:특이사항, abs:[{n,r}], nl:[{n,r}] 새친구 이름과 비고}
    없는 주(미제출, 예배 없음)는 0명으로 치지 않고 평균에서 뺀다. */
 var START = '2027-01-03';
 var LATE = '13:30'; /* 낸 보고를 고칠 수 있는 때: 그 주일 이 시각까지(한국 시간). 관리자는 그 뒤에도 고친다. */
@@ -165,15 +172,17 @@ var Calc = (function () {
     var t = TEAMS.filter(function (x) { return x.id === scope; })[0];
     return UNITS.filter(function (u) { return scope === 'all' || u.id === scope || u.dept === scope || !!t && t.depts.indexOf(u.dept) >= 0; });
   }
+  function offSum(o) { return o.reduce(function (a, b) { return a + (+b || 0); }, 0); }
   var F = {
+    /* 오늘 등록한 새친구는 재적이 아니므로 출석에 넣지 않고 따로 센다(nw) */
     kid: function (r, g) { return g === 'm' ? r.k[2] : g === 'f' ? r.k[3] : r.k[2] + r.k[3]; },
     kidR: function (r, g) { return g === 'm' ? r.k[0] : g === 'f' ? r.k[1] : r.k[0] + r.k[1]; },
     tea: function (r, g) { return g === 'm' ? r.t[2] : g === 'f' ? r.t[3] : r.t[2] + r.t[3]; },
     teaR: function (r, g) { return g === 'm' ? r.t[0] : g === 'f' ? r.t[1] : r.t[0] + r.t[1]; },
-    par: function (r, g) { return g === 'm' ? r.p[0] : g === 'f' ? r.p[1] : r.p[0] + r.p[1]; },
-    all: function (r, g) { return F.kid(r, g) + F.par(r, g); },
+    par: function (r) { return r.p[0]; },
+    all: function (r) { return F.kid(r) + F.par(r); },
     nw: function (r, g) { return g === 'm' ? r.n[0] : g === 'f' ? r.n[1] : r.n[0] + r.n[1]; },
-    off: function (r, i) { return i == null || i === '' ? r.o.reduce(function (a, b) { return a + b; }, 0) : r.o[i]; }
+    off: function (r, i) { return i == null || i === '' ? offSum(r.o) : r.o[i]; }
   };
   /* 한 주 합계 */
   function total(ix, us, d, k, f, g) {
@@ -213,7 +222,7 @@ var Calc = (function () {
   function diff(a, b, won) { return won ? Math.round(a) - Math.round(b) : Math.round(round1(a) * 10 - round1(b) * 10) / 10; }
   function late(d, now) { return now > d + ' ' + LATE; } /* now: 'yyyy-MM-dd HH:mm' */
   function lateAt() { var p = LATE.split(':').map(Number); return (p[0] < 12 ? '오전 ' : '오후 ') + (p[0] % 12 || 12) + '시' + (p[1] ? ' ' + p[1] + '분' : ''); }
-  return { late: late, lateAt: lateAt, add: add, isDate: isDate, isSunday: isSunday, sundayOf: sundayOf, weekNo: weekNo, current: current, sundays: sundays, index: index, has: has, get: get, units: units, F: F, total: total, stat: stat, cum: cum, roll: roll, missing: missing, round1: round1, diff: diff };
+  return { late: late, lateAt: lateAt, add: add, isDate: isDate, isSunday: isSunday, sundayOf: sundayOf, weekNo: weekNo, current: current, sundays: sundays, index: index, has: has, get: get, units: units, offSum: offSum, F: F, total: total, stat: stat, cum: cum, roll: roll, missing: missing, round1: round1, diff: diff };
 })();
 
 /* 교회 중앙 보고용 엑셀. 화면에서 바로 만든다. 모양은 중앙에 올리던 표를 따른다. */
@@ -423,26 +432,27 @@ const later=(id,k,f)=>{const n=k==='m'?'m':'c',code=nameOf(id,n);if(!code)return
 const flush=()=>{clearTimeout(timer);const l=Object.values(wait);wait={};if(l.length)saving=Promise.all(l.map(({o,...q})=>call({...q,f:JSON.stringify(o)})))};
 const mark=(id,k)=>{const f=draft[dk(id,k)];f.hot=1;f.at=Date.now();saveDraft();later(id,k,f)};
 /* 서버에서 받은 내용을 놓고, 서버의 임시저장이 이 폰 것보다 나중이면 그것으로 잇는다 */
-const took=(id,k,data)=>{const q=dk(id,k),dr=data.dr||{},rd=x=>{try{return JSON.parse(dr[x])}catch{return null}};delete data.dr;L[q]=data;const s=rd(k),m=draft[q];if(s&&s.hot&&!(m&&m.hot&&m.at>=s.at)){draft[q]=s;saveDraft()}
+const took=(id,k,data)=>{const q=id+'|'+data.d+'|'+k,dr=data.dr||{},rd=x=>{try{return JSON.parse(dr[x])}catch{return null}};delete data.dr;L[q]=data;const s=rd(k),m=draft[q];if(s&&s.hot&&!(m&&m.hot&&m.at>=s.at)){draft[q]=s;saveDraft()}
  if(k==='c'){const r=rd('r'),o=store.get('ro-'+id);if(r&&r.cl&&!(o&&o.at>=r.at))store.set('ro-'+id,r)}};
 const drop=(id,k)=>{delete once[id+'-'+k];const x=keyOf(id,k);if(x){delete names[x];store.set('names',names)}Object.keys(L).forEach(q=>delete L[q])};
 /* ---------- 서버 모양과 화면 모양 바꾸기 ---------- */
 const num=v=>v===''||v==null?'':+v;
-const fromRos=(ros,old,was)=>ros.cl.map((c,i)=>{const nm=was?was[i]:c.name,o=old&&nm&&old.find(x=>x.name===nm);return{name:c.name,te:c.te,mr:c.v[0],fr:c.v[1],ma:o?o.ma:'',fa:o?o.fa:''}});
-const fromRec=r=>({t:{mr:r.t[0],fr:r.t[1],ma:r.t[2],fa:r.t[3]},cl:r.cl.map(c=>({name:c.name,te:c.te,mr:c.v[0],fr:c.v[1],ma:c.v[2],fa:c.v[3]})),pa:{m:r.p[0],f:r.p[1]},nw:{m:r.n[0],f:r.n[1]},ev:r.ev,memo:r.memo,abs:copy(r.abs)});
-const blank=ros=>({t:{mr:ros.t[0],fr:ros.t[1],ma:'',fa:''},cl:fromRos(ros),pa:{m:'',f:''},nw:{m:'',f:''},ev:'',memo:'',abs:[]});
-const toRec=f=>({t:[f.t.mr,f.t.fr,f.t.ma,f.t.fa].map(N),cl:f.cl.map(c=>({name:c.name,te:c.te,v:[c.mr,c.fr,c.ma,c.fa].map(N)})),p:[N(f.pa.m),N(f.pa.f)],n:[N(f.nw.m),N(f.nw.f)],ev:f.ev,memo:f.memo,abs:f.abs});
+const fromRos=(ros,old,was)=>ros.cl.map((c,i)=>{const nm=was?was[i]:c.name,o=old&&nm&&old.find(x=>x.name===nm);return{name:c.name,te:c.te,mr:c.v[0],fr:c.v[1],ma:o?o.ma:'',fa:o?o.fa:'',pa:o?o.pa??'':''}});
+const fromRec=r=>({t:{mr:r.t[0],fr:r.t[1],ma:r.t[2],fa:r.t[3]},cl:r.cl.map(c=>({name:c.name,te:c.te,mr:c.v[0],fr:c.v[1],ma:c.v[2],fa:c.v[3],pa:c.v[4]??''})),nw:{m:r.n[0],f:r.n[1]},ev:r.ev,memo:r.memo,abs:copy(r.abs),nl:copy(r.nl||[])});
+const blank=ros=>({t:{mr:ros.t[0],fr:ros.t[1],ma:'',fa:''},cl:fromRos(ros),nw:{m:'',f:''},ev:'',memo:'',abs:[],nl:[]});
+const toRec=f=>({t:[f.t.mr,f.t.fr,f.t.ma,f.t.fa].map(N),cl:f.cl.map(c=>({name:c.name,te:c.te,v:[c.mr,c.fr,c.ma,c.fa,...(f.baby?[c.pa]:[])].map(N)})),p:[pars(f)],n:[N(f.nw.m),N(f.nw.f)],ev:f.ev,memo:f.memo,abs:f.abs,nl:f.nl.filter(a=>a.n.trim()||a.r.trim())});
 /* 적던 내용. 반과 재적은 늘 지금 편성을 따른다. */
 const form=(id,k)=>{const l=L[dk(id,k)],q=dk(id,k);if(!l)return null;let f=draft[q];
  if(!f||f.rev!==l.rev){if(k==='m')f={o:l.rec?[...l.rec]:['','','','','','']};else if(l.rec)f=fromRec(l.rec);else if(l.ros)f=blank(l.ros);else return null;f.rev=l.rev;f.sid=Math.random().toString(36).slice(2)+Date.now().toString(36);draft[q]=f}
  else if(k==='c'&&!l.rec&&l.ros){f.cl=fromRos(l.ros,f.cl);f.t.mr=l.ros.t[0];f.t.fr=l.ros.t[1]}
- return f};
+ if(f&&k==='c'){f.nl??=[];f.baby=uById[id].baby}return f};
 /* 냈던 내용과 다른, 아직 내지 않은 내용이 이 폰에 남아 있나 */
-const pending=(id,k)=>{const l=L[dk(id,k)],f=draft[dk(id,k)];if(!l||!l.rec||!f||!f.hot)return'';const j=r=>JSON.stringify([r.t,r.cl,r.p,r.n,r.ev,r.memo,r.abs.filter(a=>a.n||a.r)]);
+const pending=(id,k)=>{const l=L[dk(id,k)],f=draft[dk(id,k)];if(!l||!l.rec||!f||!f.hot)return'';const j=r=>JSON.stringify([r.t,r.cl,r.p,r.n,r.ev,r.memo,r.abs.filter(a=>a.n||a.r),r.nl||[]]);
  if(k==='m'?f.o.map(N).join()===l.rec.join():j(toRec(f))===j(l.rec))return'';return f.rev===l.rev?'mine':'other'};
-const kids=(f,g)=>sum(f.cl,c=>g==='m'?N(c.ma):g==='f'?N(c.fa):N(c.ma)+N(c.fa)),kidsR=f=>sum(f.cl,c=>N(c.mr)+N(c.fr)),pars=f=>N(f.pa.m)+N(f.pa.f);
+const kids=(f,g)=>g?sum(f.cl,c=>N(g==='m'?c.ma:c.fa)):kids(f,'m')+kids(f,'f'),kidsR=f=>sum(f.cl,c=>N(c.mr)+N(c.fr)),pars=f=>f.baby?sum(f.cl,c=>N(c.pa)):0;
 /* ---------- 화면 조각 ---------- */
 const head=(t,s,back,p)=>`<header class="${p?'':'adm'}" style="${p?'--p:'+p:''}"><div class="w"><button class="back" data-go="${back}">뒤로</button><h1>${t}</h1>${s?`<p class="sub">${s}</p>`:''}</div></header>`;
+const roT=id=>{const k=store.get('ro-'+id);return k&&k.id===id?'반 편성 이어서 고치기':'반 편성 고치기'};
 const loading=(t,back,p)=>head(t,'',back,p)+'<main><div class="w"><p class="load">불러오는 중입니다</p></div></main>';
 const failed=(t,back,p,msg)=>head(t,'',back,p)+`<main><div class="w"><p style="margin-bottom:16px">${esc(msg)}</p><button class="go" data-act="retry">다시 불러오기</button></div></main>`;
 const numIn=(path,v,label)=>`<input id="i-${path.replace(/\./g,'-')}" data-n="${path}" inputmode="numeric" autocomplete="off" maxlength="4" value="${esc(v)}" aria-label="${esc(label)}">`;
@@ -451,47 +461,62 @@ const dt=(k,open,s,b,cls='')=>`<details data-k="${k}" class="${cls}"${open?' ope
 const scopeSel=()=>{const o=(v,n)=>`<option value="${v}"${S.scope===v?' selected':''}>${n}</option>`;return `<select id="scope" aria-label="볼 범위">${o('all','주일학교 전체')}${TEAMS.map(t=>o(t.id,t.name+' ('+t.depts.map(x=>dById[x].name.replace(/부$/,'')).join(', ')+')')+t.depts.map(x=>dById[x]).map(d=>o(d.id,'　'+d.name+(d.parts>1?' 전체':''))+(d.parts>1?Calc.units(d.id).map(u=>o(u.id,'　　'+u.name)).join(''):'')).join('')).join('')}</select>`};
 /* 관리자가 대신 고칠 때는 통계로 돌아간다 */
 const bk=id=>S.px||'u-'+id;
-const te=c=>c.te?`<span class="te">${esc(c.te)}</span>`:'';
+const te=c=>c.te?`<span class="te">(${esc(c.te)})</span>`:'';
 /* ---------- 선생님 화면 ---------- */
 const V={};
-V.home=()=>`<main class="home"><div class="w"><img class="logo" src="logo.png" width="156" height="65" alt="드림랜드"><h1>예배일지</h1><p class="sub" style="margin-top:6px">${NOW().slice(0,4)}년 ${md(NOW())} 주일, 올해 ${Calc.weekNo(NOW())}번째 주</p><div id="nbox">${noticeBox()}</div>
-<div class="papers">${D.map(d=>`<button class="paper" style="--p:${d.p}" data-go="${d.parts>1?'d-'+d.id:'u-'+d.id}"><b>${d.name}</b></button>`).join('')}</div><button class="go" data-go="admin">관리자</button></div></main>`;
+V.home=()=>`<main class="home"><div class="w"><img class="logo" src="logo.png" width="156" height="65" alt="드림랜드"><h1>예배일지</h1><p class="sub" style="margin-top:6px">${NOW().slice(0,4)}년 ${md(NOW())} 주일, 제 ${Calc.weekNo(NOW())}주</p><div id="nbox">${noticeBox()}</div>
+<div class="papers">${D.map(d=>`<button class="paper" style="--p:${d.p}" data-go="${d.parts>1?'d-'+d.id:'u-'+d.id}"><b>${d.name}</b></button>`).join('')}</div><button class="line quiet" data-go="admin">관리자</button></div></main>`;
 V.d=id=>{const d=dById[id];return head(d.name,'몇 부인가요?','home',d.p)+`<main><div class="w">${UNITS.filter(u=>u.dept===id).map(u=>`<button class="paper wide" style="--p:${d.p}" data-go="u-${u.id}"><b>${u.part}부</b></button>`).join('')}</div></main>`};
-V.u=id=>{const u=uById[id],d=NOW(),q=id+'|'+d,s=stat[q],st=k=>`<span class="st ${s&&s[k]?'up':''}" id="st-${k}">${s?(s[k]?'제출함':'아직 안 냄'):''}</span>`,early=d>today();
- if(!early)call({a:'status',u:id,d}).then(r=>{if(!r.ok)return;stat[q]=r.data;if(location.hash==='#u-'+id)['c','m'].forEach(k=>{const e=$('#st-'+k);if(e){e.textContent=r.data[k]?'제출함':'아직 안 냄';e.classList.toggle('up',r.data[k])}})});
+V.u=id=>{const u=uById[id],d=NOW(),q=id+'|'+d,s=stat[q],say=(s,k)=>s[k]?'제출함':s.none?'예배 없음':'아직 안 냄',st=k=>`<span class="st ${s&&s[k]?'up':''}" id="st-${k}">${s?say(s,k):''}</span>`,early=d>today();
+ if(!early)call({a:'status',u:id,d}).then(r=>{if(!r.ok)return;stat[q]=r.data;if(location.hash==='#u-'+id)['c','m'].forEach(k=>{const e=$('#st-'+k);if(e){e.textContent=say(r.data,k);e.classList.toggle('up',r.data[k])}})});
  const B=(k,t,x,e)=>`<button class="big" data-go="${k}-${id}"><div><b>${t}</b><span>${x}</span></div>${e||''}</button>`;
  return head(u.name,md(d)+' 주일',u.part?'d-'+u.dept:'home',u.d.p)+`<main><div class="w">${early?`<div class="box">일지는 ${md(START)} 주일부터 제출합니다. 그 전에 서기일지에서 반 편성을 해 주세요.</div>`:''}${B('c','서기일지',early?'반 편성':'출석, 새친구 등록, 2부순서',early?'':st('c'))}${B('m','회계일지','헌금',early?'':st('m'))}${nameOf(id,'c')||nameOf(id,'m')?`<button class="txt" data-act="forget" data-id="${id}">이 폰에 기억된 이름 지우기</button>`:''}</div></main>`};
 const gate=(id,k,title,back,p)=>head(title,'등록된 담당 선생님만 열 수 있습니다',back,p)+`<main><form class="w" id="gate" data-id="${id}" data-k="${k}"><label for="code"><h3>이름을 넣어 주세요</h3></label><input id="code" style="margin-top:8px;font-size:20px" autocomplete="off" autocapitalize="off" maxlength="40"><p id="msg" class="warn" role="alert" style="min-height:26px;margin-top:6px">${esc(gateMsg[id+k]||'')}</p><label class="chk"><input type="checkbox" id="keep" checked>이 폰에서는 다음부터 묻지 않기</label><button class="go">열기</button></form></main>`;
 const seq={};let seqN=0;
 /* 이름이 있으면 내용을 불러오고, 없으면 이름을 묻는다. 준비되면 null */
 const enter=(id,k,title)=>{const u=uById[id],q=dk(id,k),back=bk(id),p=u.d.p,l=L[q];
- if(l&&!l.fail)return null;if(l&&l.fail){const m=l.fail;return failed(title,back,p,m)}
+ if(l&&!l.fail){const at=ahead[q];delete ahead[q];if(at>1&&performance.now()-at>3e3)again(id,k,l);return null}if(l&&l.fail){const m=l.fail;return failed(title,back,p,m)}
  const code=nameOf(id,k);if(!code)return gate(id,k,title,back,p);
- if(L[q]===undefined){L[q]=null;const n=seq[q]=++seqN;call({a:'open',u:id,d:S.d,k,code,adm:!!S.px}).then(r=>{if(seq[q]!==n)return;const x=parts(),here=x[1]===id&&(x[0]==='r'?'c':x[0])===k&&dk(id,k)===q;
-   if(r.ok)took(id,k,r.data);else if(r.err==='code'&&S.px){S.adm='';gateMsg.adm=r.msg;delete L[q];return go('admin')}else if(r.err==='code'){drop(id,k);gateMsg[id+k]=r.msg;delete L[q]}else L[q]={fail:r.msg};if(here)draw()})}
+ if(L[q]===undefined)ask(id,k,code);
  return loading(title,back,p)};
-const dateRow=()=>(S.px?'<p style="margin-bottom:12px"><span class="chip">관리자가 대신 적는 중</span></p>':'')+`<div class="sw"><button data-act="dd" data-d="-7" aria-label="지난주"${S.d<=START?' disabled':''}></button><div><b>${md(S.d)} 주일</b><span>올해 ${Calc.weekNo(S.d)}번째 주</span></div><button data-act="dd" data-d="7" aria-label="다음 주"${S.d>=NOW()?' disabled':''}></button></div>`;
+/* 내용을 불러온다. ahead: 누르기 전에 미리 받아 두는 것 */
+const ahead={},ask=(id,k,code)=>{const q=dk(id,k),px=S.px;{L[q]=null;const n=seq[q]=++seqN;call({a:'open',u:id,d:S.d,k,code,adm:!!px}).then(r=>{if(seq[q]!==n)return;const x=parts(),here=x[1]===id&&(x[0]==='r'?'c':x[0])===k&&dk(id,k)===q;
+   if(ahead[q]&&(!!px!==!!S.px||!r.ok&&r.err!=='code'&&!here)){delete ahead[q];delete L[q];return}if(ahead[q])ahead[q]=performance.now()+2;
+   if(r.ok)took(id,k,r.data);else if(r.err==='code'&&S.px){S.adm='';gateMsg.adm=r.msg;delete L[q];return go('admin')}else if(r.err==='code'){drop(id,k);gateMsg[id+k]=r.msg;delete L[q]}else L[q]={fail:r.msg};if(here)draw()})}};
+/* 미리 받아 둔 지 조금 지났으면 열어 놓은 채로 다시 확인해, 그사이 바뀐 것이 있고 아직 적기 전이면 새 내용으로 바꾼다 */
+const again=(id,k,l)=>{const q=dk(id,k);call({a:'open',u:id,d:S.d,k,code:nameOf(id,k),adm:!!S.px}).then(r=>{if(!r.ok||L[q]!==l||(draft[q]&&draft[q].hot)||ed||ro||JSON.stringify([r.data.rev,r.data.ros])===JSON.stringify([l.rev,l.ros]))return;const x=parts();took(id,k,r.data);if(x[1]===id&&x[0]===k&&dk(id,k)===q){redo=false;draw()}})};
+/* 이 폰에 이름이 남아 있으면 누를 만한 일지를 미리 받아 두어 누르자마자 열리게 한다. 한 번 연 뒤에는 다시 받는다. */
+const early=(p,a)=>{const l=p==='u'?['c','m'].map(k=>[a,k]):p==='home'?Object.keys(names).map(x=>{const i=x.lastIndexOf('-');return[x.slice(0,i),x.slice(i+1)]}).filter(x=>uById[x[0]]&&'cm'.includes(x[1])).slice(0,2):[];if(S.px)return;
+ l.forEach(([id,k])=>{const q=dk(id,k),code=nameOf(id,k);if(code&&L[q]===undefined){ahead[q]=1;ask(id,k,code)}})};
+const dateRow=()=>(S.px?'<p style="margin-bottom:12px"><span class="chip">관리자가 대신 적는 중</span></p>':'')+`<div class="sw"><button data-act="dd" data-d="-7" aria-label="지난주"${S.d<=START?' disabled':''}></button><div><b>${md(S.d)} 주일</b><span>제 ${Calc.weekNo(S.d)}주</span></div><button data-act="dd" data-d="7" aria-label="다음 주"${S.d>=NOW()?' disabled':''}></button></div>`;
 const tl=f=>[...new Set(f.cl.flatMap(c=>(c.te||'').split(',').map(x=>x.trim()).filter(Boolean)))];
 /* 첫 주일 전에는 반 편성만 할 수 있다 */
-const earlyC=(u,title,r)=>head(title,'',bk(u.id),u.d.p)+`<main><div class="w"><div class="box">일지는 ${md(START)} 주일부터 제출합니다. ${r?'지금은 반 편성만 고칠 수 있습니다.':'그 전에 반 편성을 해 주세요. 한 번만 하면 매주 그대로 나옵니다.'}</div>${r?`<section style="margin-bottom:20px"><table><thead><tr><th>재적</th><th>남</th><th>여</th></tr></thead><tbody>${r.cl.map(c=>`<tr><td>${esc(c.name)}${te(c)}</td><td>${c.v[0]}</td><td>${c.v[1]}</td></tr>`).join('')}<tr><td>교사</td><td>${r.t[0]}</td><td>${r.t[1]}</td></tr></tbody></table></section>`:''}<button class="go" data-go="r-${u.id}">${r?'반 편성 고치기':'반 편성하기'}</button></div></main>`;
+const earlyC=(u,title,r)=>head(title,'',bk(u.id),u.d.p)+`<main><div class="w"><div class="box">일지는 ${md(START)} 주일부터 제출합니다. ${r?'지금은 반 편성만 고칠 수 있습니다.':'그 전에 반 편성을 해 주세요. 한 번만 하면 매주 그대로 나옵니다.'}</div>${r?`<section style="margin-bottom:20px"><table><thead><tr><th>재적</th><th>남</th><th>여</th></tr></thead><tbody>${r.cl.map(c=>`<tr><td>${esc(c.name)}${te(c)}</td><td>${c.v[0]}</td><td>${c.v[1]}</td></tr>`).join('')}<tr><td>교사</td><td>${r.t[0]}</td><td>${r.t[1]}</td></tr></tbody></table></section>`:''}<button class="go" data-go="r-${u.id}">${r?roT(u.id):'반 편성하기'}</button></div></main>`;
 V.c=id=>{const u=uById[id],title=u.name+' 서기일지',w=enter(id,'c',title);if(w)return w;const l=L[dk(id,'c')];
  if(NOW()>today())return earlyC(u,title,l.ros);
  if(l.rec&&(!redo||shut()))return doneC(u,l);const f=form(id,'c');
  if(!f)return head(title,'',bk(id),u.d.p)+`<main><div class="w">${dateRow()}<p style="margin-bottom:16px">아직 반이 없습니다. 반 편성을 먼저 해 주세요. 한 번만 하면 다음 주부터는 그대로 나옵니다.</p><button class="go" data-go="r-${id}">반 편성하기</button></div></main>`;
- const now=S.d===NOW(),q=(p,v,R,n)=>`<div class="q">${numIn(p,v,n)}<span>/ ${N(R)}</span></div>`;
+ const now=S.d===NOW(),q=(p,v,n)=>`<div class="q">${numIn(p,v,n)}</div>`,tc=k=>`<i data-s="${k}">0</i>`,top=x=>`<div class="n top${x[1]?'':' t'}">${x.filter(Boolean).map(t=>`<span>${t}</span>`).join('')}</div>`;
  return head(title,'',bk(id),u.d.p)+`<main><div class="w">
 ${dateRow()}
-<section><div class="hd"><h2>출석</h2>${S.d===NOW()?`<button class="line" data-go="r-${id}">반 편성 고치기</button>`:''}</div>
-<div class="n top"><span>빗금 뒤는 재적입니다</span><span>남</span><span>여</span></div>
-<div class="n"><b>교사</b>${q('t.ma',f.t.ma,f.t.mr,'교사 남 출석')}${q('t.fa',f.t.fa,f.t.fr,'교사 여 출석')}<div class="warn" data-w="t" hidden></div></div>
-${f.cl.map((c,i)=>ed&&ed.i===i?edBox():`<div class="n" data-row="${i}"><b>${now?`<button class="nb1 grab" data-act="edc" data-i="${i}" aria-label="${esc(c.name)} 고치기">${esc(c.name)}${te(c)}</button>`:esc(c.name)+te(c)}</b>${q(`cl.${i}.ma`,c.ma,c.mr,c.name+' 남 출석')}${q(`cl.${i}.fa`,c.fa,c.fr,c.name+' 여 출석')}<div class="warn" data-w="${i}" hidden></div></div>`).join('')}
-${!now?'':ed&&ed.i<0?edBox():'<button class="line" style="width:100%;margin:10px 0" data-act="edc">+ 반 추가</button><p class="hint" style="margin-bottom:10px">반 이름을 누르면 고치고, 꾹 눌러 끌면 순서가 바뀝니다.</p>'}
-${u.baby?`<div class="n"><b>부모</b><div class="q">${numIn('pa.m',f.pa.m,'아빠 출석')}<span>아빠</span></div><div class="q">${numIn('pa.f',f.pa.f,'엄마 출석')}<span>엄마</span></div></div>`:''}
-<div class="n"><b>새친구 등록</b><div class="q">${numIn('nw.m',f.nw.m,'새친구 등록 남')}</div><div class="q">${numIn('nw.f',f.nw.f,'새친구 등록 여')}</div></div><p class="hint">이번 주에 등록카드를 쓴 친구만 적어 주세요. 새친구반 출석 인원은 세지 않습니다.</p></section>
-<section><h2>결석 교사</h2>${tl(f).length?`<div class="pick">${tl(f).map(n=>`<button class="line" data-act="pick" data-who="${esc(n)}" aria-pressed="${f.abs.some(a=>a.n===n)}">${esc(n)}</button>`).join('')}</div>`:''}${f.abs.map((a,i)=>`<div class="ab"><input id="ab-${i}-n" data-t="abs.${i}.n" value="${esc(a.n)}" placeholder="이름" maxlength="40" aria-label="결석 교사 이름"><input id="ab-${i}-r" data-t="abs.${i}.r" value="${esc(a.r)}" placeholder="사유" maxlength="100" aria-label="결석 사유"><button data-act="abdel" data-i="${i}">빼기</button></div>`).join('')}<button class="line" data-act="abadd">직접 적기</button></section>
+<section><h2>교사현황</h2>${top(['구분','','남','여','계'])}
+<div class="n t"><b>재적</b><i>${N(f.t.mr)}</i><i>${N(f.t.fr)}</i><i>${N(f.t.mr)+N(f.t.fr)}</i></div>
+<div class="n t"><b>출석</b>${q('t.ma',f.t.ma,'교사 남 출석')}${q('t.fa',f.t.fa,'교사 여 출석')}${tc('t')}<div class="warn" data-w="t" hidden></div></div></section>
+<section class="${u.baby?'by':''}" style="margin-bottom:12px"><h2>학생현황</h2>${top(['반 이름<br>(교사명)','재적',...(u.baby?['아이<br>남','아이<br>여','부모']:['출석<br>남','출석<br>여']),'계'])}
+${f.cl.map((c,i)=>ed&&ed.i===i?edBox():`<div class="n" data-row="${i}"><b>${now?`<button class="nb1 grab" data-act="edc" data-i="${i}" aria-label="${esc(c.name)} 고치기">${esc(c.name)}${te(c)}</button>`:esc(c.name)+te(c)}</b><i>${N(c.mr)+N(c.fr)}</i>${q(`cl.${i}.ma`,c.ma,c.name+' 남 출석')}${q(`cl.${i}.fa`,c.fa,c.name+' 여 출석')}${u.baby?q(`cl.${i}.pa`,c.pa,c.name+' 부모 출석'):''}${tc(i)}<div class="warn" data-w="${i}" hidden></div></div>`).join('')}
+${now&&ed&&ed.i<0?edBox():''}
+<div class="sumr" id="sumr"></div></section>
+${now?`<div class="two" style="margin:14px 0 8px"><button class="line" data-act="edc">+ 반 추가</button><button class="line" data-go="r-${id}">${roT(u.id)}</button></div><p class="hint">반 이름을 누르면 고치고, 꾹 눌러 끌면 순서가 바뀝니다. 새친구반도 반으로 추가해 적습니다.</p>`:''}<div style="height:30px"></div>
+<section  style="margin-bottom:12px"><h2>새친구 등록</h2>${top(['구분','','남','여','계'])}
+<div class="n t"><b>등록 인원</b>${q('nw.m',f.nw.m,'새친구 등록 남')}${q('nw.f',f.nw.f,'새친구 등록 여')}${tc('nw')}</div><div id="nl"></div></section>
+<p class="hint" style="margin-bottom:34px">오늘 등록카드를 쓴 친구만 적어 주세요. 출석 합계에는 들어가지 않습니다.</p>
+<section><h2>결석교사 및 사유</h2>${tl(f).length?`<div class="pick">${tl(f).map(n=>`<button class="line" data-act="pick" data-who="${esc(n)}" aria-pressed="${f.abs.some(a=>a.n===n)}">${esc(n)}</button>`).join('')}</div>`:''}${f.abs.map((a,i)=>`<div class="ab"><input id="ab-${i}-n" data-t="abs.${i}.n" value="${esc(a.n)}" placeholder="이름" maxlength="40" aria-label="결석 교사 이름"><input id="ab-${i}-r" data-t="abs.${i}.r" value="${esc(a.r)}" placeholder="사유" maxlength="100" aria-label="결석 사유"><button data-act="abdel" data-i="${i}">빼기</button></div>`).join('')}<button class="line" data-act="abadd">직접 적기</button></section>
 <section><h2>2부순서·특별활동</h2><input id="ev" data-t="ev" value="${esc(f.ev)}" maxlength="200" placeholder="없으면 비워 두세요" aria-label="2부순서·특별활동"></section>
-<section style="margin-bottom:0"><h2>특이사항</h2><input id="memo" data-t="memo" value="${esc(f.memo)}" maxlength="500" placeholder="없으면 비워 두세요" aria-label="특이사항"></section></div></main>
+<section  style="margin-bottom:0"><h2>특이사항</h2><input id="memo" data-t="memo" value="${esc(f.memo)}" maxlength="500" placeholder="없으면 비워 두세요" aria-label="특이사항"></section></div></main>
 <div class="bar"><div class="w"><div id="tot"></div><button class="go" data-act="subc" data-id="${id}">${l.rec?'고쳐 제출':'제출'}</button></div></div>`};
+/* 새친구 이름과 비고: 등록 인원만큼 줄이 저절로 생긴다 */
+const nlRows=f=>{let n=Math.min(60,N(f.nw.m)+N(f.nw.f));f.nl.forEach((a,i)=>{if(a.n||a.r)n=Math.max(n,i+1)});while(f.nl.length<n)f.nl.push({n:'',r:''});f.nl.length=n;const b=$('#nl');if(!b||b.dataset.k===String(n))return;b.dataset.k=n;
+ b.innerHTML=n?`<div class="nl top"><span>이름</span><span>비고</span></div>`+f.nl.map((a,i)=>`<div class="nl"><input id="nl-${i}-n" data-t="nl.${i}.n" value="${esc(a.n)}" maxlength="40" autocomplete="off" aria-label="새친구 ${i+1} 이름"><input id="nl-${i}-r" data-t="nl.${i}.r" value="${esc(a.r)}" maxlength="100" autocomplete="off" aria-label="새친구 ${i+1} 비고"></div>`).join(''):''};
 /* 출석 화면 안에서 반 하나를 더하거나 고치는 칸 */
 const edBox=()=>`<div class="edc box"><div class="f"><label for="e-name">반</label><input id="e-name" data-e="name" value="${esc(ed.name)}" maxlength="40" autocomplete="off"></div><div class="f"><label for="e-te">담당</label><input id="e-te" data-e="te" value="${esc(ed.te)}" maxlength="200" placeholder="두 분이면 쉼표로 나누기" autocomplete="off"></div><div class="f3"><b>재적</b><input id="e-mr" data-e="mr" inputmode="numeric" maxlength="3" value="${ed.mr}" aria-label="남 재적"><span>남</span><input id="e-fr" data-e="fr" inputmode="numeric" maxlength="3" value="${ed.fr}" aria-label="여 재적"><span>여</span><i></i></div><div class="two" style="margin-top:12px"><button class="line" data-act="edx">취소</button><button class="go" data-act="eds">${ed.i<0?'추가':'저장'}</button></div></div>`;
 V.r=id=>{const u=uById[id],title=u.name+' 반 편성';S.d=NOW();const w=enter(id,'c',title);if(w)return w;
@@ -500,15 +525,20 @@ V.r=id=>{const u=uById[id],title=u.name+' 반 편성';S.d=NOW();const w=enter(id
  return head(title,'',S.px||'c-'+id,u.d.p)+`<main><div class="w">${ro.cl.map((c,i)=>`<div class="cls" data-row="${i}"${i?'':' style="border:0;padding-top:0"'}><div class="f"><span class="grab gr" title="끌어서 순서 바꾸기"><i></i>반</span><input id="r-${i}n" data-t="cl.${i}.name" value="${esc(c.name)}" maxlength="40" autocomplete="off" aria-label="반 이름"></div><div class="f"><label for="r-${i}e">담당</label><input id="r-${i}e" data-t="cl.${i}.te" value="${esc(c.te)}" maxlength="200" placeholder="두 분이면 쉼표로 나누기" autocomplete="off"></div>${two(`cl.${i}.mr`,`cl.${i}.fr`,i,c,c.name,`<button data-act="cldel" data-i="${i}" aria-label="${esc(c.name)} 빼기">빼기</button>`)}</div>`).join('')}
 <button class="line" style="width:100%;margin:6px 0 28px" data-act="cladd">+ 반 추가</button>${ro.cl.length>1?'<p class="hint" style="margin:-16px 0 28px">왼쪽 "반"을 꾹 눌러 끌면 순서가 바뀝니다.</p>':''}<h2 style="margin-bottom:10px">교사</h2>${two('t.mr','t.fr','t',ro.t,'교사','<i></i>')}
 <p class="note">다음 주에도 그대로 나옵니다. 지난주 기록은 바뀌지 않습니다.${u.baby?' 부모는 재적에 넣지 않습니다.':''}</p></div></main><div class="bar"><div class="w"><div id="tot"></div><button class="go" data-act="saver" data-id="${id}">저장</button></div></div>`};
-const pend=(id,k)=>{const x=!shut()&&pending(id,k);return x?`<div class="box"><p style="margin-bottom:12px">${x==='other'?'다른 분이 먼저 낸 내용입니다. 이 폰에서 적은 내용은 아직 내지 않았습니다.':'이 폰에서 고치던 내용이 있습니다. 아직 내지 않았습니다.'}</p><button class="go" style="margin-bottom:10px" data-act="useMine" data-id="${id}" data-k="${k}">${x==='other'?'내가 적은 내용 열기':'이어서 고치기'}</button><button class="line" style="width:100%" data-act="dropMine" data-id="${id}" data-k="${k}">낸 내용 그대로 두기</button></div>`:''};
-const doneBar=(u,k,rev)=>`<p class="note" style="margin:0 0 14px">${esc(md(rev.slice(0,10)))} ${esc(rev.slice(11,16))}에 제출했습니다.</p>${shut()?`<button class="line" style="width:100%" disabled>수정하기</button><p class="hint" style="margin:6px 0 14px">수정은 ${Calc.lateAt()}까지였습니다. 관리자에게 말씀해 주세요.</p>`:pending(u.id,k)?'':`<button class="line" style="width:100%;margin-bottom:${S.px?12:0}px" data-act="redo">수정하기</button>${S.px?'':`<p class="hint" style="margin:6px 0 14px">${Calc.lateAt()}까지 수정할 수 있습니다.</p>`}`}<button class="line" style="width:100%;margin-bottom:12px" data-go="${k==='c'?'m':'c'}-${u.id}">${k==='c'?'회계':'서기'}일지 열기</button><button class="go" data-go="${S.px||'home'}">${S.px?'관리자 화면으로':'처음 화면으로'}</button>`;
-const G=['','m','f'],cells=(f,r)=>G.map(g=>`<td>${nf(f(r,g))}</td>`).join('');
+const pend=(id,k)=>{const x=!shut()&&pending(id,k);return x?`<div class="box"><p style="margin-bottom:12px">${x==='other'?'다른 분이 먼저 낸 내용입니다. 이 폰에서 적은 내용은 아직 내지 않았습니다.':'제출한 뒤에 바꾼 내용이 있습니다. 일지에 넣으려면 이어서 고쳐 다시 제출해 주세요.'}</p><button class="go" style="margin-bottom:10px" data-act="useMine" data-id="${id}" data-k="${k}">${x==='other'?'내가 적은 내용 열기':'이어서 고치기'}</button><button class="line" style="width:100%" data-act="dropMine" data-id="${id}" data-k="${k}">낸 내용 그대로 두기</button></div>`:''};
+const doneBar=(u,k,rev)=>`<p class="note" style="margin:0 0 14px">${esc(md(rev.slice(0,10)))} ${esc(rev.slice(11,16))}에 제출했습니다.</p>${shut()?`<button class="line" style="width:100%" disabled>수정하기</button><p class="hint" style="margin:6px 0 14px">수정은 ${Calc.lateAt()}까지였습니다. 관리자에게 말씀해 주세요.</p>`:pending(u.id,k)?'':`<button class="line" style="width:100%;margin-bottom:${S.px?12:0}px" data-act="redo">수정하기</button>${S.px?'':`<p class="hint" style="margin:6px 0 14px">${Calc.lateAt()}까지 수정할 수 있습니다.</p>`}`}${k==='c'&&S.d===NOW()?`<div class="two" style="margin-bottom:12px"><button class="line" data-go="r-${u.id}">${roT(u.id)}</button><button class="line" data-go="m-${u.id}">회계일지 열기</button></div>`:`<button class="line" style="width:100%;margin-bottom:12px" data-go="${k==='c'?'m':'c'}-${u.id}">${k==='c'?'회계':'서기'}일지 열기</button>`}<button class="go" data-go="${S.px||'home'}">${S.px?'관리자 화면으로':'처음 화면으로'}</button>`;
+const G=['','m','f'],cells=(f,r)=>['m','f',''].map(g=>`<td>${nf(f(r,g))}</td>`).join('');
 const doneC=(u,l)=>{const r=l.rec,x={k:[0,1,2,3].map(i=>sum(r.cl,c=>c.v[i])),t:r.t,p:r.p,n:r.n};return head(u.name+' 서기일지',md(S.d)+' 일지를 냈습니다',bk(u.id),u.d.p)+`<main><div class="w">${dateRow()}${pend(u.id,'c')}<section><p class="sub">출석 합계</p><p class="hero">${F.all(x)}<small>명</small></p>${u.baby?`<p>아이 ${F.kid(x)}명, 부모 ${F.par(x)}명</p>`:''}</section>
-<section><table><thead><tr><th></th><th>전체</th><th>남</th><th>여</th></tr></thead><tbody><tr class="m"><td>학생 재적</td>${cells(F.kidR,x)}</tr><tr class="m"><td>학생 출석</td>${cells(F.kid,x)}</tr>${r.cl.map(c=>`<tr class="in"><td>${esc(c.name)}${te(c)}</td><td>${c.v[2]+c.v[3]}</td><td>${c.v[2]}</td><td>${c.v[3]}</td></tr>`).join('')}${u.baby?`<tr><td>부모 출석</td>${cells(F.par,x)}</tr>`:''}<tr><td>교사 재적</td>${cells(F.teaR,x)}</tr><tr><td>교사 출석</td>${cells(F.tea,x)}</tr><tr><td>새친구 등록</td>${cells(F.nw,x)}</tr></tbody></table></section>
-<section><ul>${[['2부순서·특별활동',r.ev],['특이사항',r.memo],['결석 교사',r.abs.map(a=>a.n+(a.r?` (${a.r})`:'')).join(', ')]].filter(x=>x[1]).map(x=>`<li><span>${x[0]}</span>${esc(x[1])}</li>`).join('')}</ul></section>${S.d===NOW()?`<button class="line" style="width:100%;margin-bottom:14px" data-go="r-${u.id}">반 편성 고치기</button>`:''}${doneBar(u,'c',l.rev)}</div></main>`};
+<section><h2>교사현황</h2><table class="ps"><thead><tr><th>구분</th><th>남</th><th>여</th><th>계</th></tr></thead><tbody><tr><td>재적</td>${cells(F.teaR,x)}</tr><tr><td>출석</td>${cells(F.tea,x)}</tr></tbody></table></section>
+<section><h2>학생현황</h2><table class="ps"><thead><tr><th>반 이름<br>(교사명)</th><th>재적</th>${u.baby?'<th>아이<br>남</th><th>아이<br>여</th><th>부모</th>':'<th>출석<br>남</th><th>출석<br>여</th>'}<th>계</th></tr></thead><tbody>${r.cl.map(c=>`<tr><td>${esc(c.name)}${te(c)}</td><td>${c.v[0]+c.v[1]}</td><td>${c.v[2]}</td><td>${c.v[3]}</td>${u.baby?`<td>${c.v[4]}</td>`:''}<td>${c.v[2]+c.v[3]+(u.baby?c.v[4]:0)}</td></tr>`).join('')}<tr class="m"><td>총계</td><td>${nf(F.kidR(x))}</td><td>${nf(F.kid(x,'m'))}</td><td>${nf(F.kid(x,'f'))}</td>${u.baby?`<td>${nf(F.par(x))}</td>`:''}<td>${nf(u.baby?F.all(x):F.kid(x))}</td></tr></tbody></table></section>
+<section><h2>새친구 등록</h2><table class="ps"><thead><tr><th>구분</th><th>남</th><th>여</th><th>계</th></tr></thead><tbody><tr><td>등록 인원</td>${cells(F.nw,x)}</tr></tbody></table>${(r.nl||[]).length?`<div class="nl top"><span>이름</span><span>비고</span></div>${r.nl.map(a=>`<div class="nl"><span>${esc(a.n)}</span><span>${esc(a.r)}</span></div>`).join('')}`:''}</section>
+<section><ul>${[['결석교사 및 사유',r.abs.map(a=>a.n+(a.r?` (${a.r})`:'')).join(', ')],['2부순서·특별활동',r.ev],['특이사항',r.memo]].filter(x=>x[1]).map(x=>`<li><span>${x[0]}</span>${esc(x[1])}</li>`).join('')}</ul></section>${doneBar(u,'c',l.rev)}</div></main>`};
+/* 헌금 표: 여섯 항목과 합계 */
+const offT=(v,all)=>`<table><tbody>${ITEMS.map((n,i)=>`<tr><td>${n}</td><td>${nf(v(i))}원</td></tr>`).join('')}<tr class="m"><td>합계</td><td>${nf(all)}원</td></tr></tbody></table>`;
 V.m=id=>{const u=uById[id],title=u.name+' 회계일지',w=enter(id,'m',title);if(w)return w;const l=L[dk(id,'m')];
- if(l.rec&&(!redo||shut()))return head(title,md(S.d)+' 일지를 냈습니다',bk(id),u.d.p)+`<main><div class="w">${dateRow()}${pend(id,'m')}<section><p class="sub">헌금 합계</p><p class="hero" style="font-size:42px">${nf(sum(l.rec,N))}<small>원</small></p></section><section><table><tbody>${ITEMS.map((n,i)=>`<tr><td>${n}</td><td>${nf(l.rec[i])}원</td></tr>`).join('')}</tbody></table></section>${doneBar(u,'m',l.rev)}</div></main>`;
- const f=form(id,'m');return head(title,'',bk(id),u.d.p)+`<main><div class="w">${dateRow()}${ITEMS.map((n,i)=>`<div class="f"><label for="o-${i}">${n}</label><div class="won"><input id="o-${i}" data-o="${i}" inputmode="numeric" autocomplete="off" placeholder="0" value="${f.o[i]===''?'':nf(f.o[i])}"></div></div>`).join('')}<p class="note" style="margin-top:12px">없는 항목은 비워 두면 0원으로 들어갑니다.</p></div></main><div class="bar"><div class="w"><div id="tot"></div><button class="go" data-act="subm" data-id="${id}">${l.rec?'고쳐 제출':'제출'}</button></div></div>`};
+ if(NOW()>today())return head(title,'',bk(id),u.d.p)+`<main><div class="w"><div class="box">회계일지는 ${md(START)} 주일부터 적습니다. 이름이 잘 등록되어 있으니 그날 다시 열어 주세요.</div><button class="go" data-go="home">처음 화면으로</button></div></main>`;
+ if(l.rec&&(!redo||shut()))return head(title,md(S.d)+' 일지를 냈습니다',bk(id),u.d.p)+`<main><div class="w">${dateRow()}${pend(id,'m')}<section><p class="sub">헌금 합계</p><p class="hero" style="font-size:42px">${nf(Calc.offSum(l.rec))}<small>원</small></p></section><section><h2>헌금</h2>${offT(i=>l.rec[i],Calc.offSum(l.rec))}</section>${doneBar(u,'m',l.rev)}</div></main>`;
+ const f=form(id,'m');return head(title,'',bk(id),u.d.p)+`<main><div class="w">${dateRow()}<section  style="margin-bottom:12px"><h2>헌금</h2>${ITEMS.map((n,i)=>`<div class="mo"><label for="o-${i}">${n}</label><div class="won"><input id="o-${i}" data-o="${i}" inputmode="numeric" autocomplete="off" placeholder="0" value="${f.o[i]===''?'':nf(f.o[i])}"></div></div>`).join('')}<div class="mo os"><b>합계</b><b data-os></b></div></section><p class="note" style="margin-top:12px">없는 항목은 비워 두면 0원으로 들어갑니다.</p></div></main><div class="bar"><div class="w"><div id="tot"></div><button class="go" data-act="subm" data-id="${id}">${l.rec?'고쳐 제출':'제출'}</button></div></div>`};
 /* ---------- 관리자 화면 ---------- */
 const admGate=()=>{if(S.first===undefined){S.first=null;call({a:'adminNew'}).then(r=>{S.first=r.ok?!r.data.set:undefined;if(S.first&&adminOnly.includes(parts()[0]))go('reset')})}
  const msg=`<p id="msg" class="warn" role="alert" style="min-height:26px;margin-top:6px">${esc(gateMsg.adm||'')}</p><button class="go">열기</button>`;
@@ -517,7 +547,7 @@ const admGate=()=>{if(S.first===undefined){S.first=null;call({a:'adminNew'}).the
 V.reset=()=>head('대표 코드 정하기','','admin')+`<main><form class="w" id="areset"><p style="margin-bottom:14px">하남교회교육부 구글 계정 메일로 확인 번호를 보냅니다.</p><button type="button" class="line" style="width:100%;margin-bottom:24px" data-act="mail">확인 번호 받기</button><label for="num"><h3>확인 번호</h3></label><input id="num" inputmode="numeric" autocomplete="one-time-code" maxlength="8" style="margin:8px 0 18px"><label for="nw"><h3>대표 코드</h3></label><input id="nw" autocomplete="off" autocapitalize="off" maxlength="40" placeholder="6자 이상" style="margin-top:8px"><p id="msg" class="warn" role="alert" style="min-height:26px;margin-top:6px"></p><button class="go">정하기</button></form></main>`;
 const keepYear=d=>{d.ix=Calc.index(d);d.at=Date.now();years[d.y]=d};
 const load=async(y,quiet)=>{const r=await call({a:'year',code:S.adm,y});if(r.ok)keepYear(r.data);else if(r.err==='code'||r.err==='locked'||r.err==='noadmin'){S.adm='';gateMsg.adm=r.msg}else if(!quiet)years[y]={fail:r.msg};if((S.adm?['admin','stats','month','year','log']:adminOnly).includes(parts()[0]))draw()};
-const busy={},Y=(y,title)=>{const d=years[y];if((!d||(!d.fail&&Date.now()-d.at>6e4))&&!busy[y]){busy[y]=1;load(y,!!d).finally(()=>busy[y]=0)}if(!d)return[null,loading(title,'admin')];if(d.fail)return[null,failed(title,'admin','',d.fail)];return[d]};
+const busy={},Y=(y,title)=>{const d=years[y];if((!d||(!d.fail&&Date.now()-d.at>2e4))&&!busy[y]){busy[y]=1;load(y,!!d).finally(()=>busy[y]=0)}if(!d)return[null,loading(title,'admin')];if(d.fail)return[null,failed(title,'admin','',d.fail)];return[d]};
 const newest=()=>{const s=NOW();return s};
 const quiet=(title)=>head(title,'','admin')+`<main><div class="w"><p>${md(START)} 주일에 첫 일지가 들어오면 여기에 나옵니다.</p></div></main>`;
 V.admin=()=>{const [d]=Y(+NOW().slice(0,4),''),s=NOW(),early=s>today(),no=d?UNITS.filter(u=>d.ix.none[u.id+'|'+s]).length:0,ms=d?Calc.missing(d.ix,UNITS,[s]).length:0,mv=d?Object.keys(d.sent||{}).sort().filter(x=>moved(d,x).length):[];
@@ -527,28 +557,29 @@ const report=(ix,d)=>{const t=(k,f,g)=>Calc.total(ix,UNITS,d,k,f,g),ms=Calc.miss
 /* 서기일지가 다 들어온 주만 엑셀을 받을 수 있다. 예배 없음은 들어온 것으로 본다. */
 const waits=(ix,ds)=>Calc.missing(ix,UNITS,ds).filter(x=>x.c).length;
 const xl=(Q,d)=>{const ix=Q.ix,n=waits(ix,[d]),past=Calc.sundays(+d.slice(0,4),Calc.add(d,-1)),old=waits(ix,past),ch=moved(Q,d);
- return (ch.length?`<div class="box alert"><b>엑셀을 받은 뒤 숫자가 바뀌었습니다</b><p class="sub" style="margin:4px 0 8px">다시 받아 중앙에 보내 주세요.</p><ul>${ch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+`<button class="go" style="margin-bottom:8px" data-act="xlsx"${n?' disabled':''}>통계 다운로드</button><p class="sub" style="margin-bottom:28px">${n?`서기일지 ${n}곳이 더 들어오면 받을 수 있습니다.`:old?`지난 주일 서기일지 ${old}건이 비어 있어 새친구 등록 누적이 적을 수 있습니다.`:Q.sent[d]&&!ch.length?`${esc(md(Q.sent[d].at))} ${esc(Q.sent[d].at.slice(11))}에 받은 숫자와 같습니다.`:'중앙 보고용 엑셀입니다. 영어 예배 줄은 비어 있습니다.'}</p>`};
+ return (ch.length?`<div class="box alert"><b>엑셀을 받은 뒤 숫자가 바뀌었습니다</b><p class="sub" style="margin:4px 0 8px">다시 받아 중앙에 보내 주세요.</p><ul>${ch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+`<button class="go" style="margin-bottom:8px" data-act="xlsx"${n?' disabled':''}>통계 다운로드</button><p class="sub" style="margin-bottom:28px">${n?`서기일지 ${n}곳이 더 들어오면 받을 수 있습니다.`:old?`지난 주일 서기일지 ${old}건이 비어 있어 새친구 등록 누적이 적을 수 있습니다.`:Q.sent[d]&&!ch.length?`${esc(md(Q.sent[d].at.slice(0,10)))} ${esc(Q.sent[d].at.slice(11))}에 받은 숫자와 같습니다.`:'중앙 보고용 엑셀입니다. 영어 예배 줄은 비어 있습니다.'}</p>`};
 /* 엑셀을 받은 뒤 바뀐 곳 */
 const moved=(Q,d)=>Q.sent&&Q.sent[d]?Report.changes(Q.sent[d].s,Report.snap(Q.ix,d)):[];
 /* 다시 볼 만한 숫자: 출석이 재적보다 많거나, 바로 앞에 낸 주보다 5명 넘게 그리고 30% 넘게 달라진 부 */
-const odd=(ix,us,d)=>us.flatMap(u=>{if(!Calc.has(ix,u.id,d,'c'))return[];const r=Calc.get(ix,u.id,d),x=[],w=(n,a,b)=>{if(a>b)x.push(`${n} 출석 ${a}명이 재적 ${b}명보다 많음`)};w('남학생',r.k[2],r.k[0]);w('여학생',r.k[3],r.k[1]);w('남교사',r.t[2],r.t[0]);w('여교사',r.t[3],r.t[1]);
+const odd=(ix,us,d)=>us.flatMap(u=>{if(!Calc.has(ix,u.id,d,'c'))return[];const r=Calc.get(ix,u.id,d),x=[],w=(n,a,b)=>{if(a>b)x.push(`${n} 출석 ${a}명이 재적 ${b}명보다 많음`)};w("남학생",r.k[2],r.k[0]);w("여학생",r.k[3],r.k[1]);w('남교사',r.t[2],r.t[0]);w('여교사',r.t[3],r.t[1]);
  let p=Calc.add(d,-7);for(let i=0;i<8&&!Calc.has(ix,u.id,p,'c');i++)p=Calc.add(p,-7);if(Calc.has(ix,u.id,p,'c')){const o=Calc.get(ix,u.id,p),c=(n,a,b)=>{const g=Math.abs(a-b);if(g>5&&g>.3*Math.max(a,b))x.push(`${n} ${md(p)} ${b}명에서 ${a}명으로`)};c('학생 출석',F.kid(r),F.kid(o));c('학생 재적',F.kidR(r),F.kidR(o))}
  return x.length?[[u,x]]:[]});
 /* 카톡방에 붙일 안내 글: 둘 다 안 냈으면 부 이름만, 하나만 빠졌으면 무엇인지 적는다 */
 const short=u=>u.part?u.d.name.replace(/부$/,'')+' '+u.part+'부':u.name;
 const askText=(ms,d)=>`[${md(d)} 주일 예배일지]\n${ms.map(x=>short(uById[x.u.id])+(x.c&&x.m?'':x.c?'(서기)':'(회계)')).join(', ')} 일지 부탁드립니다.`;
 V.stats=()=>{const d=S.sd,y=+d.slice(0,4),[Q,w]=Y(y,'주간 통계');if(!Q)return w;if(d>today())return quiet('주간 통계');const ix=Q.ix,us=Calc.units(S.scope),whole=S.scope==='all',baby=us.some(u=>u.baby),fam=us.every(u=>u.baby),t=(k,f,g)=>Calc.total(ix,us,d,k,f,g),row=(n,f,c='')=>`<tr class="${c}"><td>${n}</td>${G.map(g=>`<td>${nf(t('c',f,g))}</td>`).join('')}</tr>`;
- const ms=Calc.missing(ix,us,[d]),no=us.filter(u=>ix.none[u.id+'|'+d]),K=t('c',F.kid),P=t('c',F.par),KR=t('c',F.kidR),memo=us.filter(u=>Calc.has(ix,u.id,d,'c')&&Calc.get(ix,u.id,d).memo),kd=x=>Calc.total(ix,Calc.units(x.id),d,'c',F.kid),mine=D.filter(x=>us.some(u=>u.dept===x.id)),mx=Math.max(1,...mine.map(kd));
+ const ms=Calc.missing(ix,us,[d]),no=us.filter(u=>ix.none[u.id+'|'+d]),K=t('c',F.kid),P=t('c',F.par),KR=t('c',F.kidR),memo=us.filter(u=>Calc.has(ix,u.id,d,'c')&&Calc.get(ix,u.id,d).memo),nl=us.flatMap(u=>Calc.has(ix,u.id,d,'c')?(Calc.get(ix,u.id,d).nl||[]).map(a=>[u,a]):[]),kd=x=>Calc.total(ix,Calc.units(x.id),d,'c',F.kid),mine=D.filter(x=>us.some(u=>u.dept===x.id)),mx=Math.max(1,...mine.map(kd));
  const oddL=odd(ix,us,d);
- const msL=ms.map(x=>`<div class="miss"><span>${x.u.name}<span class="te">${x.c&&x.m?'서기, 회계':x.c?'서기':'회계'} 미제출</span></span><span class="pair"><button class="line" data-act="px" data-k="${x.c?'c':'m'}" data-id="${x.u.id}">입력</button>${x.c&&(x.m||!F.off(Calc.get(ix,x.u.id,d)))?`<button class="line" data-act="none" data-u="${x.u.id}">예배 없음</button>`:''}</span></div>`).join('');
+ const msL=ms.map(x=>`<div class="miss"><span>${x.u.name}<span class="te">${x.c&&x.m?'서기, 회계':x.c?'서기':'회계'} 미제출</span></span><span class="pair"><button class="line" data-act="px" data-k="${x.c?'c':'m'}" data-id="${x.u.id}">입력</button>${x.c&&(x.m||!Calc.get(ix,x.u.id,d).o.some(Number))?`<button class="line" data-act="none" data-u="${x.u.id}">예배 없음</button>`:''}</span></div>`).join('');
  const depL=x=>{const l=Calc.units(x.id).filter(u=>us.includes(u));return dt('sd'+x.id,mine.length<2,`<b>${x.name}</b><span class="v">${nf(sum(l,u=>Calc.total(ix,[u],d,'c',F.kid)))}명</span><div class="track" style="--p:${x.p}"><i style="width:${kd(x)/mx*100}%"></i></div>`,`<table class="wk"><thead><tr><th></th><th>학생</th><th>교사</th><th>새친구 등록</th><th>누적</th><th>헌금</th></tr></thead><tbody>${l.map(u=>{const r=Calc.get(ix,u.id,d),cm=`<td>${nf(Calc.cum(ix,[u],d,'c',F.nw))}</td>`;return `<tr><td>${u.part?u.part+'부':'전체'}</td>${ix.none[u.id+'|'+d]?`<td colspan="3">예배 없음</td>${cm}<td></td>`:(r&&r.c?`<td>${F.kid(r)}${u.baby?`<span class="te">부모 ${F.par(r)}</span>`:''}</td><td>${F.tea(r)}</td><td>${F.nw(r)}</td>`:'<td colspan="3">미제출</td>')+cm+(r&&r.m?`<td>${nf(F.off(r))}</td>`:'<td>미제출</td>')}</tr>`}).join('')}</tbody></table><p class="sub" style="margin:12px 0 6px">대신 입력하거나 고치기</p>${l.map(u=>`<div class="px"><span>${u.part?u.part+'부':'고등부'}</span><button class="line" data-act="px" data-k="c" data-id="${u.id}">서기일지</button><button class="line" data-act="px" data-k="m" data-id="${u.id}">회계일지</button></div>`).join('')}`)};
- return head('주간 통계','','admin')+`<main><div class="w"><div class="sw"><button data-act="sw" data-d="-7" aria-label="지난주"${d<=START?' disabled':''}></button><div><b>${md(d)}</b><span>올해 ${Calc.weekNo(d)}번째 주</span></div><button data-act="sw" data-d="7" aria-label="다음 주"${d>=NOW()?' disabled':''}></button></div>${scopeSel()}<div style="height:16px"></div>
+ return head('주간 통계','','admin')+`<main><div class="w"><div class="sw"><button data-act="sw" data-d="-7" aria-label="지난주"${d<=START?' disabled':''}></button><div><b>${md(d)}</b><span>제 ${Calc.weekNo(d)}주</span></div><button data-act="sw" data-d="7" aria-label="다음 주"${d>=NOW()?' disabled':''}></button></div>${scopeSel()}<div style="height:16px"></div>
 <div class="box"><b>${us.length-no.length-ms.length}/${us.length-no.length} 제출</b>${ms.length?' <span class="chip">집계 중</span>':' <span class="chip ok">완료</span>'}${ms.length>5?`<div style="margin-top:10px">${dt('miss',0,`<b>안 낸 곳 ${ms.length}곳 보기</b><span></span>`,msL)}</div>`:msL}${no.map(u=>`<div class="miss"><span>${u.name}: 예배 없음</span><button class="line" data-act="unnone" data-u="${u.id}">취소</button></div>`).join('')}${ms.length?`<div style="margin-top:10px">${dt('ask',0,'<b>카톡 안내 문구</b><span></span>',`<pre id="ask" style="padding:0 0 12px">${esc(askText(ms,d))}</pre><button class="line" style="width:100%" data-act="copy" data-of="ask">문구 복사</button>`)}</div>`:''}</div>
 ${whole?xl(Q,d):''}${oddL.length?`<div class="box alert"><b>숫자를 한 번 더 봐 주세요</b>${oddL.map(([u,x])=>`<div class="miss"><span>${u.name}<span class="te">${x.join('<br>')}</span></span><button class="line" data-act="px" data-k="c" data-id="${u.id}">열기</button></div>`).join('')}</div>`:''}
 <section><p class="sub">${fam?'출석 합계':'학생 출석'}</p><p class="hero">${nf(fam?K+P:K)}<small>명</small></p>${fam?`<p>아이 ${nf(K)}명, 부모 ${nf(P)}명</p>`:baby?`<p>영아부 부모 ${nf(P)}명은 따로 셉니다</p>`:''}${KR?`<p class="sub">학생 출석률 ${Math.round(K/KR*100)}%</p>`:''}</section>
-<section><table><thead><tr><th></th><th>전체</th><th>남</th><th>여</th></tr></thead><tbody>${row('학생 재적',F.kidR)+row('학생 출석',F.kid,'m')+(baby?row('영아부 부모',F.par):'')+row('교사 재적',F.teaR)+row('교사 출석',F.tea,'m')+row('새친구 등록',F.nw,'m')}<tr><td>새친구 등록 누적</td>${G.map(g=>`<td>${nf(Calc.cum(ix,us,d,'c',F.nw,g))}</td>`).join('')}</tr></tbody></table></section>
-<section><h2>헌금 합계 ${nf(t('m',F.off))}원</h2><table><tbody>${ITEMS.map((n,i)=>`<tr><td>${n}</td><td>${nf(t('m',F.off,i))}원</td></tr>`).join('')}</tbody></table></section>
+<section><table><thead><tr><th></th><th>전체</th><th>남</th><th>여</th></tr></thead><tbody>${row('학생 재적',F.kidR)+row('학생 출석',F.kid,'m')+(baby?`<tr><td>영아부 부모</td><td>${nf(P)}</td><td></td><td></td></tr>`:'')+row('교사 재적',F.teaR)+row('교사 출석',F.tea,'m')+row('새친구 등록',F.nw,'m')}<tr><td>새친구 등록 누적</td>${G.map(g=>`<td>${nf(Calc.cum(ix,us,d,'c',F.nw,g))}</td>`).join('')}</tr></tbody></table></section>
+<section><h2>헌금</h2>${offT(i=>t('m',F.off,i),t('m',F.off))}</section>
 <section><h2>부서별 출석</h2>${TEAMS.map(T=>{const l=mine.filter(x=>T.depts.includes(x.id));return l.length?(l.length>1?`<div class="team"><b>${T.name}</b><b>${nf(sum(l,kd))}명</b></div>`:'')+l.map(depL).join(''):''}).join('')}</section>
+${nl.length?`<section><h2>새친구 등록</h2><ul>${nl.map(([u,a])=>`<li>${esc(a.n)}<span>${u.name}${a.r?', '+esc(a.r):''}</span></li>`).join('')}</ul></section>`:''}
 ${memo.length?`<section><h2>특이사항</h2><ul>${memo.map(u=>`<li><span>${u.name}</span>${esc(Calc.get(ix,u.id,d).memo)}</li>`).join('')}</ul></section>`:''}
 ${whole?`<section><h2>중앙행정실 보고 글</h2><pre id="rep">${esc(report(ix,d))}</pre><button class="go" style="margin-top:12px" data-act="copy" data-of="rep">글로 복사</button></section>`:''}</div></main>`};
 /* 부서별 기록: 고른 범위의 한 해를 주일마다 한 줄씩 */
@@ -564,7 +595,7 @@ V.log=()=>{const y=S.yy,[Q,w]=Y(y,'부서별 기록');if(!Q)return w;const ix=Q.
 /* 2부순서·특별활동 모음: 몇 개뿐이면 펼쳐 두고, 많으면 눌러서 본다 */
 const acts=g=>g.length?g.map(([t,l],i)=>dt('ev'+t,sum(g,x=>x[1].length)<7,`<b>${t}</b><span class="sub">${l.length}건</span>`,`<ul>${l.map(x=>`<li><span>${x[0]}</span>${esc(x[1])}</li>`).join('')}</ul>`)).join(''):'<p class="sub">아직 적은 내용이 없습니다.</p>';
 const metric=(ix,us,ds,pv,name,k,f,open,won,gen)=>{const a=Calc.stat(ix,us,ds,k,f),b=Calc.stat(ix,us,pv,k,f),un=won?'원':'명',c=(d,g)=>us.some(u=>Calc.has(ix,u.id,d,k))?nf(Calc.total(ix,us,d,k,f,g)):'-';
- return dt('m'+name,open,`<b>${name}</b><span class="v">${a.n?(won?nf:n1)(a.avg)+un:'-'}</span><span class="s">월 누적 ${nf(a.cum)}${un}</span><span class="d">${diffT({v:a.avg,n:a.n},{v:b.avg,n:b.n},won)}</span>`,`<table class="wk ${won?'money':''}"><thead><tr>${gen?'<th></th>':''}${ds.map((w,i)=>`<th style="text-align:right">${i+1}주</th>`).join('')}</tr></thead><tbody>${(gen?G:['']).map(g=>`<tr>${gen?`<td>${{'':'계',m:gen===2?'아빠':'남',f:gen===2?'엄마':'여'}[g]}</td>`:''}${ds.map(d=>`<td style="text-align:right">${c(d,g)}</td>`).join('')}</tr>`).join('')}</tbody></table>`)};
+ return dt('m'+name,open,`<b>${name}</b><span class="v">${a.n?(won?nf:n1)(a.avg)+un:'-'}</span><span class="s">월 누적 ${nf(a.cum)}${un}</span><span class="d">${diffT({v:a.avg,n:a.n},{v:b.avg,n:b.n},won)}</span>`,`<table class="wk ${won?'money':''}"><thead><tr>${gen?'<th></th>':''}${ds.map((w,i)=>`<th style="text-align:right">${i+1}주</th>`).join('')}</tr></thead><tbody>${(gen?G:['']).map(g=>`<tr>${gen?`<td>${{'':'계',m:'남',f:'여'}[g]}</td>`:''}${ds.map(d=>`<td style="text-align:right">${c(d,g)}</td>`).join('')}</tr>`).join('')}</tbody></table>`)};
 const state=(ix,us,ds)=>{const ms=Calc.missing(ix,us,ds);if(!ms.length)return'<div class="box"><span class="chip ok">완료</span> 모두 제출했습니다.</div>';const by={};ms.forEach(x=>(by[x.d]??=[]).push(x.u.name));const list=`<ul>${Object.entries(by).map(([d,u])=>`<li>${md(d)}<span>${u.join(', ')}</span></li>`).join('')}</ul>`;
  return `<div class="box"><span class="chip">집계 중</span><p class="sub" style="margin:8px 0 10px">평균은 낸 주만으로 셉니다. 안 낸 주를 0명으로 치지 않습니다.</p>${dt('st',ms.length<6,`<b>안 낸 일지 ${ms.length}건</b><span></span>`,list)}</div>`};
 V.month=()=>{const {y,m}=S,[Q,w]=Y(y,'월간 보고서');if(!Q)return w;const ix=Q.ix,us=Calc.units(S.scope),ds=Calc.sundays(y,Q.today,m);if(!ds.length)return quiet('월간 보고서');const pv=m>1?Calc.sundays(y,Q.today,m-1):Calc.sundays(y-1,Q.today,12),baby=us.some(u=>u.baby),fam=us.every(u=>u.baby),M=(...a)=>metric(ix,us,ds,pv,...a);
@@ -572,7 +603,7 @@ V.month=()=>{const {y,m}=S,[Q,w]=Y(y,'월간 보고서');if(!Q)return w;const ix
  const R=(n,f)=>{const a=Calc.roll(ix,us,ds,f),b=Calc.roll(ix,us,pv,f);return `<tr><td>${n}</td><td><b>${a.n?nf(a.sum)+'명':'-'}</b></td><td>${diffT({v:a.sum,n:a.n},{v:b.sum,n:b.n})}</td></tr>`},cur=NOW(),first=`${y}-${m}`===`${+START.slice(0,4)}-${+START.slice(5,7)}`,end=`${y}-${m}`===`${+cur.slice(0,4)}-${+cur.slice(5,7)}`;
  return head('월간 보고서','','admin')+`<main><div class="w"><div class="sw"><button data-act="mm" data-d="-1" aria-label="지난달"${first?' disabled':''}></button><div><b>${y}년 ${m}월</b><span>주일 ${ds.length}번</span></div><button data-act="mm" data-d="1" aria-label="다음 달"${end?' disabled':''}></button></div>${scopeSel()}<div style="height:16px"></div>${state(ix,us,ds)}<button class="line" style="width:100%;margin-bottom:28px" data-act="xlm">엑셀로 받기 (주일학교 전체)</button>
 <section><h2>출석</h2><p class="sub" style="margin:-6px 0 10px">큰 숫자는 월평균, 그 아래는 전월 대비입니다. 누르면 주별로 펼쳐집니다.</p>
-${fam?M('출석 합계','c',F.all,1):''}${M(fam?'아이':'학생 출석','c',F.kid,!fam,0,1)}${baby?M('영아부 부모','c',F.par,0,0,2):''}${M('교사','c',F.tea,0,0,1)}${M('새친구 등록','c',F.nw,0,0,1)}</section>
+${fam?M('출석 합계','c',F.all,1):''}${M(fam?'아이':'학생 출석','c',F.kid,!fam,0,1)}${baby?M('영아부 부모','c',F.par):''}${M('교사','c',F.tea,0,0,1)}${M('새친구 등록','c',F.nw,0,0,1)}</section>
 <section><h2>헌금</h2>${M('헌금 합계','m',r=>F.off(r),1,1)}${ITEMS.map((n,i)=>M(n,'m',r=>F.off(r,i),0,1)).join('')}</section>
 <section><h2>재적</h2><table><thead><tr><th></th><th>이달 말</th><th>전월 대비</th></tr></thead><tbody>${R('학생',F.kidR)}${R('교사',F.teaR)}</tbody></table></section>
 <section><h2>2부순서·특별활동</h2>${acts(Object.entries(ev).map(([d,l])=>[md(d),l]))}</section>
@@ -586,7 +617,7 @@ V.year=()=>{const y=S.yy,[Q,w]=Y(y,'연간 보고서');if(!Q)return w;const ix=Q
 <section><p class="sub">한 주 평균 ${fam?'출석 (아이와 부모)':'학생 출석'}</p><p class="hero">${A.n?n1(A.avg):'-'}<small>명</small></p>${att.length>1?`<p>가장 많은 달 ${att[0].i+1}월(${n1(att[0].avg)}명), 가장 적은 달 ${att[att.length-1].i+1}월(${n1(att[att.length-1].avg)}명)</p>`:''}</section>
 <section><h2>월별로 보기</h2><div class="seg">${Object.entries(T).map(([k,x])=>`<button data-act="ym" data-v="${k}" aria-pressed="${k===S.ym}">${x[0]}</button>`).join('')}</div><p class="sub" style="margin-bottom:8px">${tn} ${cum?'월 합계':'월평균'} (${won?'원':'명'})</p>${v.map((x,i)=>x==null?'':`<div class="mb ${has.length>1&&x===hi?'hi':x===lo?'lo':''}"><span>${i+1}월</span><div><i style="width:${hi?x/hi*100:0}%"></i></div><span>${cum?nf(x):n1(x)}</span></div>`).join('')}</section>
 <section><h2>출석</h2><table><thead><tr><th></th><th>연평균</th><th>연누적</th></tr></thead><tbody>${fam?yr('출석 합계',F.all,'','m'):''}${yr(fam?'아이':'학생',F.kid,'','m')}${yr('남',F.kid,'m','in')}${yr('여',F.kid,'f','in')}${baby?yr('영아부 부모',F.par,'','m'):''}${yr('교사',F.tea,'','m')}${yr('남',F.tea,'m','in')}${yr('여',F.tea,'f','in')}</tbody></table><p style="margin-top:12px">새친구 등록 올해 <b>${nwc('')}명</b> (남 ${nwc('m')}, 여 ${nwc('f')})</p></section>
-<section><h2>헌금 누적</h2><table><tbody>${ITEMS.map((n,i)=>`<tr><td>${n}</td><td>${nf(st(all,'m',r=>F.off(r,i)).cum)}원</td></tr>`).join('')}<tr class="m"><td>합계</td><td>${nf(st(all,'m',F.off).cum)}원</td></tr></tbody></table></section>
+<section><h2>헌금 누적</h2>${offT(i=>st(all,'m',r=>F.off(r,i)).cum,st(all,'m',F.off).cum)}</section>
 <section><h2>재적</h2><table><thead><tr><th></th><th>연초</th><th>현재</th><th>증감</th></tr></thead><tbody>${rs('학생',F.kidR)}${rs('교사',F.teaR)}</tbody></table></section>${prev}
 <section><h2>2부순서·특별활동</h2>${events}</section></div></main>`};
 /* 교역자는 관리자로 등록한다. p는 예전에 넣은 교역자 이름이 남아 있을 때 보여 주고 빼는 데만 쓴다. */
@@ -602,7 +633,7 @@ V.codes=()=>{const T='권한 관리';if(!who)return fetchTo({a:'roles'},x=>who=x
 <div class="seg" style="margin:10px 0">${['c','m'].map(k=>[k,KIND[k]]).map(([k,t])=>`<button data-act="kind" data-v="${k}" aria-pressed="${add.k===k}">${t}</button>`).join('')}</div>
 <input id="add-n" data-add="n" value="${esc(add.n)}" placeholder="이름" aria-label="이름" maxlength="40" autocomplete="off"><p class="sub" style="margin:8px 0 12px">${add.k==='c'?`${uById[add.u].name} 서기일지와 반 편성을 엽니다.`:`${uById[add.u].name} 회계일지를 엽니다.`}</p><button class="go" data-act="nameAdd">추가</button></section>
 <section>${D.map(d=>{const x=need(d);return dt('k'+d.id,0,`<b><i class="dot" style="background:${d.p}"></i>${d.name}</b><span class="${x?'dn':'up'}">${x?`빈 자리 ${x}`:'모두 등록'}</span>`,(list(W[d.id+'|p']).length?`<div class="sl"><b>교역자</b><div>${list(W[d.id+'|p']).map(n=>nm(d.id+'|p',n)).join('')}</div></div>`:'')+Calc.units(d.id).map(u=>row(u.id+'|c',(u.part?u.part+'부 ':'')+'서기')+row(u.id+'|m',(u.part?u.part+'부 ':'')+'회계')).join(''),'lv')}).join('')}</section>
-<section><h2>명단으로 한꺼번에</h2>${dt('bulk',0,'<b>명단 붙여 넣기</b><span></span>',`<p class="sub" style="margin-bottom:8px">엑셀이나 시트에서 표를 복사해 붙여 넣으세요. 한 줄에 한 부씩, 서기와 회계 순서로 적으셔도 됩니다.</p><textarea id="bulk" data-add="text" rows="6" aria-label="명단" placeholder="영아부 1부 서기 가나다 회계 라마바&#10;영아부 2부 사아자 차카타">${esc(add.text)}</textarea><button class="line" style="width:100%;margin-top:8px" data-act="bulk">읽어 보기</button><div id="bulkmsg" role="status" style="margin-top:12px">${add.read?bulkView(W):''}</div>`)}</section>
+<section>${dt('bulk',0,'<b>서기·회계 명단 붙여 넣기</b><span></span>',`<p class="sub" style="margin-bottom:8px">엑셀이나 시트에서 표를 복사해 붙여 넣으세요. 한 줄에 한 부씩, 서기와 회계 순서로 적으셔도 됩니다.</p><textarea id="bulk" data-add="text" rows="6" aria-label="명단" placeholder="영아부 1부 서기 가나다 회계 라마바&#10;영아부 2부 사아자 차카타">${esc(add.text)}</textarea><button class="line" style="width:100%;margin-top:8px" data-act="bulk">읽어 보기</button><div id="bulkmsg" role="status" style="margin-top:12px">${add.read?bulkView(W):''}</div>`)}</section>
 <section><h2>관리자</h2><p class="sub" style="margin-bottom:10px">교역자도 여기에 추가해 주세요. 서기일지와 회계일지는 이름만으로 모든 부서를 열고, 관리자 화면은 패스워드까지 넣어야 열립니다.${who.top?'':' 관리자를 빼는 것은 대표 코드로만 할 수 있습니다.'}</p>
 ${who.admins.map(a=>`<div class="sl adm1"><b>${esc(a.name)}</b><span class="pair">${who.top||a.id===who.me?`<button class="line" data-act="pwOpen" data-id="${a.id}">패스워드 변경</button>`:''}${who.top?`<button class="line nm${add.arm==='a'+a.id?' arm':''}" data-act="admDel" data-id="${a.id}">${add.arm==='a'+a.id?'뺄까요?':'빼기'}</button>`:''}</span>${add.pw===a.id?`<div class="np"><input id="npw" type="password" autocomplete="new-password" maxlength="40" placeholder="새 패스워드" aria-label="새 패스워드"><button class="go" data-act="pwSave" data-id="${a.id}">바꾸기</button></div>`:''}</div>`).join('')}
 ${dt('newadm',0,'<b>관리자 추가</b><span></span>',`<input id="an" data-add="an" value="${esc(add.an)}" placeholder="이름" aria-label="관리자 이름" maxlength="40" autocomplete="off" style="margin-bottom:10px"><input id="ap" type="password" placeholder="패스워드" aria-label="패스워드" maxlength="40" autocomplete="new-password" style="margin-bottom:10px"><button class="go" data-act="admAdd">관리자 추가</button>`)}
@@ -620,7 +651,7 @@ const saveWho=(b,ch,msg)=>{const base={};Object.keys(ch).forEach(k=>base[k]=who.
 let ready=null,note=null;
 const fetchTo=(q,set,here,title)=>{if(!busy[q.a]){busy[q.a]=1;call({...q,code:S.adm}).then(r=>{busy[q.a]=0;if(r.ok)set(r.data);else if(['code','locked','noadmin'].includes(r.err)){S.adm='';gateMsg.adm=r.msg}else set({fail:r.msg});if(parts()[0]===here)draw()})}return loading(title,'admin')};
 V.ready=()=>{if(!ready)return fetchTo({a:'ready'},x=>ready=x,'ready','준비 현황·반 편성');if(ready.fail)return failed('준비 현황·반 편성','admin','',ready.fail);
- const st=u=>{const r=ready[u.id];return{r,name:r.c>0&&r.m>0,ros:r.cls>0&&r.kid>0&&r.tea>0}},done=UNITS.filter(u=>{const x=st(u);return x.name&&x.ros}).length,mark=(ok,t)=>`<span class="${ok?'up':'dn'}">${t}</span>`;
+ const st=u=>{const r=ready[u.id];return{r,name:r.c>0&&r.m>0,ros:r.cls>0&&r.kid>0&&r.tea>0}},done=UNITS.filter(u=>{const x=st(u);return x.name&&x.ros}).length,mark=(ok,t)=>`<span class="${ok?'up':'need'}">${t}</span>`;
  return head('준비 현황·반 편성',`${UNITS.length}곳 가운데 ${done}곳이 준비를 마쳤습니다`,'admin')+`<main><div class="w">${D.map(d=>{const l=Calc.units(d.id);return `<section style="margin-bottom:26px"><div class="hd" style="margin-bottom:4px"><h2><i class="dot" style="background:${d.p}"></i>${d.name}</h2></div>${l.map(u=>{const {r,name,ros}=st(u);return `<div class="rd"><b>${u.part?u.part+'부':'전체'}</b><div>${name?mark(1,'서기, 회계 등록함'):mark(0,(r.c?'':'서기')+(!r.c&&!r.m?', ':'')+(r.m?'':'회계')+' 이름 없음')}<br>${ros?mark(1,`반 ${r.cls}개, 학생 ${r.kid}명, 교사 ${r.tea}명`):r.cls?mark(0,`반 ${r.cls}개, `+(r.kid?'':'학생')+(!r.kid&&!r.tea?', ':'')+(r.tea?'':'교사')+' 재적 없음'):mark(0,'반 편성 안 함')}</div><button class="line" data-act="px" data-k="r" data-id="${u.id}">반 편성</button></div>`}).join('')}</section>`}).join('')}<button class="go" data-go="codes">권한 관리로 가기</button></div></main>`};
 /* 공지: 고른 주일까지 첫 화면에 보인다 */
 const nextSun=()=>Calc.sundayOf(Calc.add(today(),6));
@@ -649,15 +680,17 @@ const readNames=text=>{const out={},bad=[],pas=[];let dept='',part=0,cols=null;
 const adminOnly=['admin','stats','month','year','log','note','ready','codes'];
 const parts=()=>{const h=location.hash.slice(1)||'home',i=h.indexOf('-');if(Object.hasOwn(V,h)&&h.length>1)return[h];const p=h.slice(0,i),a=h.slice(i+1);return(p==='d'&&dById[a]&&dById[a].parts>1)||(['u','c','m','r'].includes(p)&&Object.hasOwn(uById,a))?[p,a]:['home']};
 const draw=()=>{const [p,a]=parts(),h=p+(a||''),same=h===last,y=scrollY,op=same?[...document.querySelectorAll('details')].map(d=>[d.dataset.k,d.open]):[],ae=same&&document.activeElement?.id;
- if(!same){redo=false;ed=null;if(S.px&&!'cmr'.includes(p)){if(p==='stats')S.sd=S.d;S.px=0;Object.keys(L).forEach(k=>delete L[k])}$('#app').inert=false;if(p==='r'){const q=a+'|'+NOW()+'|c';delete L[q]}if(p==='u'||p==='home'){S.d=NOW();Object.keys(L).forEach(k=>delete L[k])}if(p!=='r')ro=null;if(p!=='codes'){who=null;Object.assign(add,{arm:'',pw:'',read:null,n:'',an:'',at:'',ar:null})}if(p!=='ready')ready=null;if(p!=='note')note=null;if(p==='home')call({a:'notice'}).then(r=>{if(!r.ok)return;store.set('notice',r.data);const n=$('#nbox');if(n)n.innerHTML=noticeBox()});if(p==='admin')S.sd=NOW()}last=h;
- $('#app').innerHTML=adminOnly.includes(p)&&!S.adm?admGate():V[p](a);
+ if(!same){redo=false;ed=null;if(S.px&&!'cmr'.includes(p)){if(p==='stats')S.sd=S.d;S.px=0;Object.keys(L).forEach(k=>delete L[k])}$('#app').inert=false;if(p==='r'){const q=a+'|'+NOW()+'|c';delete L[q]}if(p==='u'||p==='home'){S.d=NOW();Object.keys(L).forEach(k=>{if(ahead[k]===1||performance.now()-ahead[k]<6e4)return;delete ahead[k];delete L[k]})}if(p!=='r')ro=null;if(p!=='codes'){who=null;Object.assign(add,{arm:'',pw:'',read:null,n:'',an:'',at:'',ar:null})}if(p!=='ready')ready=null;if(p!=='note')note=null;if(p==='home')call({a:'notice'}).then(r=>{if(!r.ok)return;store.set('notice',r.data);const n=$('#nbox');if(n)n.innerHTML=noticeBox()});if(p==='admin')S.sd=NOW()}last=h;
+ $('#app').innerHTML=adminOnly.includes(p)&&!S.adm?admGate():V[p](a);if(!same)early(p,a);
  op.forEach(([k,o])=>{const d=document.querySelector(`details[data-k="${k}"]`);if(d)d.open=o});tot();scrollTo(0,same?y:0);if(ae)document.getElementById(ae)?.focus({preventScroll:true})};
 const go=h=>{if((location.hash.slice(1)||'home')===h)draw();else location.hash=h};
 const cur=()=>{const [p,a]=parts();return p==='r'?ro:p==='c'||p==='m'?(L[dk(a,p)]&&!L[dk(a,p)].fail?draft[dk(a,p)]:null):null};
 const tot=()=>{const b=$('#tot'),f=cur(),p=parts()[0];if(!b||!f)return;
  if(p==='r'){b.innerHTML=`<b>재적 ${kidsR(f)}명</b><span class="sub">반 ${f.cl.length}개, 교사 ${N(f.t.mr)+N(f.t.fr)}명</span>`;return}
- if(p==='m'){b.innerHTML=`<span class="sub">헌금 합계</span><b>${nf(sum(f.o,N))}원</b>`;return}
- const baby=uById[parts()[1]].baby;b.innerHTML=`<b>출석 ${kids(f)+(baby?pars(f):0)}명</b><span class="sub">${baby?`아이 ${kids(f)}, 부모 ${pars(f)}`:`남 ${kids(f,'m')}, 여 ${kids(f,'f')}`} / 재적 ${kidsR(f)}</span>`;
+ if(p==='m'){const w=nf(Calc.offSum(f.o.map(N)))+'원';b.innerHTML=`<span class="sub">헌금 합계</span><b>${w}</b>`;$('[data-os]').textContent=w;return}
+ const baby=uById[parts()[1]].baby;b.innerHTML=`<span class="sub">재적 ${kidsR(f)}, ${baby?`아이 ${kids(f)}, 부모 ${pars(f)}`:`남 ${kids(f,'m')}, 여 ${kids(f,'f')}`}</span><b>${baby?'총계':'합계'} ${kids(f)+(baby?pars(f):0)}명</b>`;
+ const two={t:N(f.t.ma)+N(f.t.fa),nw:N(f.nw.m)+N(f.nw.f)};document.querySelectorAll('[data-s]').forEach(e=>{const c=f.cl[e.dataset.s];e.textContent=c?N(c.ma)+N(c.fa)+(baby?N(c.pa):0):two[e.dataset.s]??0});
+ nlRows(f);const sr=$('#sumr');if(sr)sr.innerHTML=[['재적',kidsR(f)],...(baby?[['아이',kids(f)],['부모',pars(f)],['총계',kids(f)+pars(f)]]:[['남',kids(f,'m')],['여',kids(f,'f')],['합계',kids(f)]])].map(x=>`<span>${x[0]}<b>${x[1]}</b></span>`).join('');
  [['t',f.t],...f.cl.map((c,i)=>[i,c])].forEach(([k,c])=>{const e=document.querySelector(`[data-w="${k}"]`);if(!e)return;const x=[];if(N(c.ma)>N(c.mr))x.push('남');if(N(c.fa)>N(c.fr))x.push('여');e.hidden=!x.length;e.textContent=x.length?`${x.join(', ')} 출석이 재적보다 많습니다. 맞으면 그대로 두세요.`:''})};
 const set=(o,path,v)=>{const k=path.split('.'),z=k.pop();k.reduce((a,b)=>a[b],o)[z]=v};
 let tt;const toast=s=>{const t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)};
@@ -683,7 +716,7 @@ const act={
  forget(e){['c','m'].forEach(k=>drop(e.id,k));['c','m'].forEach(k=>drop(e.id,k));draw();toast('기억된 이름을 지웠습니다.')},
  cladd(){ro.cl.push({name:(ro.cl.length+1)+'반',te:'',mr:'',fr:''});keepRo();draw()},
  cldel(e){if(ro.cl.length<2)return toast('반은 하나 이상 있어야 합니다.');ro.cl.splice(+e.i,1);keepRo();draw()},
- saver(e,b){const id=e.id,n=ro.cl.map(c=>c.name.replace(/\s+/g,' ').trim());if(n.some(x=>!x))return toast('반 이름을 적어 주세요.');if(new Set(n).size<n.length)return toast('반 이름이 같은 반이 있습니다. 다르게 적어 주세요.');const mine=ro;
+ saver(e,b){const id=e.id,n=ro.cl.map(c=>c.name.replace(/\s+/g,' ').trim());if(n.some(x=>!x))return toast('반 이름을 적어 주세요.');if(new Set(n).size<n.length)return toast('반 이름이 같은 반이 있습니다. 다르게 적어 주세요.');const mine=ro;if(!mine.blank&&(!sum(mine.cl,c=>N(c.mr)+N(c.fr))||!(N(mine.t.mr)+N(mine.t.fr)))){mine.blank=1;return toast((sum(mine.cl,c=>N(c.mr)+N(c.fr))?'교사':'학생')+' 재적이 비어 있습니다. 맞으면 한 번 더 눌러 주세요.')}
   saveRos(b,id,mine.base,{t:[N(mine.t.mr),N(mine.t.fr)],cl:mine.cl.map((c,i)=>({...c,name:n[i]}))},(q,here)=>{store.set('ro-'+id,null);toast('반 편성을 저장했습니다.');if(here){const to=from||S.px||'c-'+id,re=fromRe;from='';ro=null;go(to);if(re&&to[0]==='c'&&L[q]?.rec){setTimeout(()=>{redo=true;draw()},60)}}})},
  edc(e){const i=e.i===undefined?-1:+e.i,f=cur(),r=L[dk(parts()[1],'c')].ros,c=i<0?null:r.cl.find(x=>x.name===f.cl[i].name);if(i>=0&&!c)return toast('반 편성 고치기에서 바꿔 주세요.');
   ed=i<0?{i,name:(r.cl.length+1)+'반',te:'',mr:'',fr:''}:{i,was:c.name,name:c.name,te:c.te,mr:c.v[0],fr:c.v[1]};draw();const x=$('#e-name');x.focus({preventScroll:true});x.select();x.closest('.edc').scrollIntoView({block:'center'})},
@@ -699,6 +732,7 @@ const act={
  dd(e){S.d=Calc.add(S.d,+e.d);redo=false;ed=null;draw()},
  redo(){if(shut())return draw();redo=true;scrollTo(0,0);draw()},
  subc(e,b){const f=cur();if(ed)return toast('반 칸을 먼저 저장하거나 취소해 주세요.');if(S.d>today())return toast(`${md(S.d)} 주일부터 제출할 수 있습니다.`);const x=[...document.querySelectorAll('.n input')].filter(i=>i.value===''&&!i.id.startsWith('i-nw'));document.querySelectorAll('.bad').forEach(i=>i.classList.remove('bad'));if(x.length){x.forEach(i=>i.classList.add('bad'));x[0].scrollIntoView({block:'center'});return toast(`출석 ${x.length}칸이 비어 있습니다. 없으면 0을 넣어 주세요.`)}
+  const nn=f.nl.filter(a=>a.n.trim()||a.r.trim()).length,nc=N(f.nw.m)+N(f.nw.f);if(nn>nc){$('#nl').scrollIntoView({block:'center'});return toast(`새친구 이름은 ${nn}명인데 등록 인원은 ${nc}명입니다. 하나로 맞춰 주세요.`)}
   const again=!!L[dk(e.id,'c')].rec;send(b,{a:'saveC',u:e.id,d:S.d,code:nameOf(e.id,'c'),adm:!!S.px,rev:f.rev,sid:f.sid,rec:toRec(f)},(r,here)=>sent(e.id,'c',r,here,again))},
  subm(e,b){const f=cur();if(S.d>today())return toast(`${md(S.d)} 주일부터 제출할 수 있습니다.`);if(f.o.every(x=>x==='')&&!f.sure){f.sure=1;return toast('헌금 칸이 모두 비어 있습니다. 헌금이 없는 주일이면 한 번 더 눌러 주세요.')}const again=!!L[dk(e.id,'m')].rec;send(b,{a:'saveM',u:e.id,d:S.d,code:nameOf(e.id,'m'),adm:!!S.px,rev:f.rev,sid:f.sid,o:f.o.map(N)},(r,here)=>sent(e.id,'m',r,here,again))},
  sw(e){S.sd=Calc.add(S.sd,+e.d);draw()},ym(e){S.ym=e.v;draw()},lm(e){S.lm=e.v;draw()},px(e){S.px=parts()[0];S.d=S.sd;Object.keys(L).forEach(k=>delete L[k]);go(e.k+'-'+e.id)},yy(e){S.yy+=+e.d;draw()},
@@ -742,9 +776,9 @@ document.addEventListener('change',e=>{if(e.target.id==='scope'){S.scope=e.targe
 /* 반 순서 바꾸기: 폰은 반 이름을 꾹 누른 뒤 끌고, 컴퓨터는 마우스로 끈다. 숫자 칸에서는 시작하지 않는다. */
 let dg=null,skip=0;
 const dgOn=(h,x,y,hold)=>{const row=h.closest('[data-row]'),rows=[...document.querySelectorAll('[data-row]')];if(!row||rows.length<2||$('#app').inert)return;dg={row,rows,i:rows.indexOf(row),x,y,on:false,sy:scrollY};dg.to=dg.i;if(hold)dg.t=setTimeout(dgGo,350)};
-const dgGo=()=>{dg.on=true;dg.box=dg.rows.map(r=>{const b=r.getBoundingClientRect();return{t:b.top+scrollY,h:b.height}});dg.y0=dg.y+scrollY;dg.row.classList.add('drag');document.activeElement?.blur?.();getSelection()?.removeAllRanges();navigator.vibrate?.(10);dgEdge()};
+const dgGo=()=>{dg.on=true;dg.box=dg.rows.map(r=>{const b=r.getBoundingClientRect();return{t:b.top+scrollY,h:b.height}});dg.y0=dg.y+scrollY;dg.ys=dg.y;dg.row.classList.add('drag');document.activeElement?.blur?.();getSelection()?.removeAllRanges();navigator.vibrate?.(10);dgEdge()};
 const dgDraw=()=>{const {box,i}=dg,d=dg.y+scrollY-dg.y0,mid=box[i].t+box[i].h/2+d;let to=box.length-1;for(let k=0;k<box.length;k++)if(mid<box[k].t+box[k].h){to=k;break}dg.to=to;dg.rows.forEach((r,k)=>r.style.transform=k===i?`translateY(${d}px)`:k>i&&k<=to?`translateY(${-box[i].h}px)`:k<i&&k>=to?`translateY(${box[i].h}px)`:'')};
-const dgEdge=()=>{if(!dg||!dg.on)return;const v=dg.y<90?-7:dg.y>innerHeight-130?7:0;if(v){scrollBy(0,v);dgDraw()}requestAnimationFrame(dgEdge)};
+const dgEdge=()=>{if(!dg||!dg.on)return;const v=dg.y<90&&dg.y<dg.ys?-7:dg.y>innerHeight-130&&dg.y>dg.ys?7:0;if(v){scrollBy(0,v);dgDraw()}requestAnimationFrame(dgEdge)};
 const dgOff=ok=>{if(!dg)return;clearTimeout(dg.t);const {on,i,to,rows,row}=dg;dg=null;if(!on)return;skip=Date.now();row.classList.remove('drag');rows.forEach(r=>r.style.transform='');if(ok&&to!==i)order(i,to)};
 const move1=(a,i,to)=>{const b=[...a];b.splice(to,0,b.splice(i,1)[0]);return b};
 const order=async(i,to)=>{if(parts()[0]==='r'){ro.cl=move1(ro.cl,i,to);keepRo();return draw()}const id=parts()[1],q=dk(id,'c'),old=L[q].ros,f=cur(),nm=move1(f.cl,i,to).map(c=>c.name),at=c=>{const k=nm.indexOf(c.name);return k<0?999:k},cl=[...old.cl].sort((a,b)=>at(a)-at(b));let ok=0;f.cl=move1(f.cl,i,to);L[q].ros={t:old.t,cl};draw();
@@ -757,15 +791,15 @@ document.addEventListener('mousemove',e=>{if(!dg||dg.t)return;if(!e.buttons)retu
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.grab'))e.preventDefault()});document.addEventListener('click',e=>{if(Date.now()-skip<400){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('focusin',e=>{if(e.target.matches('[data-n]'))e.target.select()});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.go');
- if(f.id==='gate'){const v=$('#code').value.trim(),{id,k}=f.dataset,keep=$('#keep').checked;if(!v||b.disabled)return;b.disabled=true;b.textContent='확인하는 중';
+ if(f.id==='gate'){const v=$('#code').value.trim(),{id,k}=f.dataset,keep=$('#keep').checked;if(b.disabled)return;if(!v){$('#msg').textContent='이름을 넣어 주세요.';return}b.disabled=true;b.textContent='확인하는 중';
   const r=await call({a:'open',u:id,d:S.d,k,code:v});if($('#gate')!==f)return;b.disabled=false;b.textContent='열기';
   if(!r.ok){$('#msg').textContent=r.msg;$('#code').select();return}delete gateMsg[id+k];once[id+'-'+k]=v;took(id,k,r.data);if(keep){names[r.data.via==='a'?'all-a':r.data.via==='p'?uById[id].dept+'-p':id+'-'+k]=v;store.set('names',names);delete once[id+'-'+k]}last='';draw()}
- if(f.id==='agate'){const q=S.top?{code:$('#acode').value}:{name:$('#aname').value.trim(),pw:$('#apw').value};if(b.disabled||!Object.values(q).every(Boolean))return;b.disabled=true;b.textContent='확인하는 중';const r=await call({a:'adminLogin',...q});if($('#agate')!==f)return;b.disabled=false;b.textContent='열기';if(!r.ok){$('#msg').textContent=r.msg;return}gateMsg.adm='';S.adm=r.data.tok;if(r.data.yr)keepYear(r.data.yr);last='';draw()}
+ if(f.id==='agate'){const q=S.top?{code:$('#acode').value}:{name:$('#aname').value.trim(),pw:$('#apw').value};if(b.disabled)return;if(!Object.values(q).every(Boolean)){$('#msg').textContent=S.top?'대표 코드를 넣어 주세요.':'이름과 패스워드를 모두 넣어 주세요.';return}b.disabled=true;b.textContent='확인하는 중';const r=await call({a:'adminLogin',...q});if($('#agate')!==f)return;b.disabled=false;b.textContent='열기';if(!r.ok){$('#msg').textContent=r.msg;return}gateMsg.adm='';S.adm=r.data.tok;if(r.data.yr)keepYear(r.data.yr);last='';draw()}
  if(f.id==='areset')send(b,{a:'adminSet',num:$('#num').value,nw:$('#nw').value},()=>{gateMsg.adm='';S.first=false;S.top=1;toast('대표 코드를 정했습니다.');go('admin')})});
 addEventListener('hashchange',()=>{const p=parts();for(const k in once)if(!(p[1]&&k===p[1]+'-'+(p[0]==='r'?'c':p[0]))){delete once[k];const i=k.lastIndexOf('-');delete L[k.slice(0,i)+'|'+S.d+'|'+k.slice(i+1)]}draw()});
 addEventListener('pageshow',e=>{if(!e.persisted)return;[L,years].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));last='';draw()});
 /* 며칠 뒤 다시 켜면 날짜를 새로 맞춘다 */
-addEventListener('pagehide',()=>flush());document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+addEventListener('pagehide',()=>flush());document.addEventListener('visibilitychange',()=>{if(document.hidden)return flush();if(S.adm&&['admin','stats'].includes(parts()[0])){Object.values(years).forEach(d=>{d.at=0});Y(+NOW().slice(0,4),'')}});
 let born=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==born){born=today();Object.keys(years).forEach(y=>delete years[y]);const p=parts()[0];if(S.d!==NOW()&&'cm'.includes(p)){S.d=NOW();redo=false;toast(`${md(S.d)} 주일 일지로 바꿨습니다.`)}if(['home','u','d','c','m'].includes(p)){last='';draw()}}});
 draw();
 }
