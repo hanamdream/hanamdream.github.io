@@ -253,12 +253,12 @@ var Calc = (function () {
   function isDate(s) { return typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && iso(utc(s)) === s; }
   function isSunday(s) { return isDate(s) && new Date(utc(s)).getUTCDay() === 0; }
   function sundayOf(s) { return add(s, -new Date(utc(s)).getUTCDay()); }
-  /* 성탄절(12월 25일)은 주일이 아니어도 '성탄주일' 일지가 따로 있다. extra: 주일과 별도로 생긴 성탄주일 */
+  /* 성탄절(12월 25일)은 주일이 아니어도 '성탄예배' 일지가 따로 있다. extra: 주일과 별도로 생긴 성탄예배 */
   function isXmas(s) { return s.slice(5) === '12-25'; }
   function extra(s) { return isXmas(s) && !isSunday(s); }
   function isDay(s) { return isSunday(s) || (isDate(s) && isXmas(s)); }
   function step(s, n) { do s = add(s, n < 0 ? -1 : 1); while (!isDay(s)); return s; }
-  function week(s) { return isXmas(s) ? '성탄주일' : '제 ' + weekNo(s) + '주'; }
+  function week(s) { return isXmas(s) ? '성탄예배' : '제 ' + weekNo(s) + '주'; }
   function weekNo(s) { return Math.floor((utc(s) - utc(s.slice(0, 4) + '-01-01')) / (7 * 864e5)) + 1; }
   function current(today) { var s = sundayOf(today), x = today.slice(0, 4) + '-12-25'; if (today >= x && s < x) s = x; return s < START ? START : s; }
   /* 그 해(또는 달)에 이미 지난 주일들. 앱을 시작한 날부터 센다. */
@@ -298,7 +298,7 @@ var Calc = (function () {
   }
   /* 기간 평균과 누적. 평균은 일지마다 낸 주로 나눈 뒤 더한다. n은 자료가 있는 일지 수. */
   function stat(ix, us, days, k, f, g) {
-    /* 성탄주일은 평균에서 빼고, 누적에는 헌금과 새친구만 넣는다. 성탄주일만 볼 때는 그대로 센다. */
+    /* 성탄예배는 평균에서 빼고, 누적에는 헌금과 새친구만 넣는다. 성탄예배만 볼 때는 그대로 센다. */
     var avg = 0, cum = 0, n = 0, reg = days.filter(function (d) { return !extra(d); }), all = !reg.length, money = k === 'm' || f === F.nw;
     us.forEach(function (u) {
       var c = 0, s = 0, r = 0, hit = 0;
@@ -471,7 +471,7 @@ var Report = (function () {
   /* 주일마다 한 줄 */
   function weeks(ix, ds) {
     var t = tools(ix), F = t.F, v = function (d, f, k, us) { var s = Calc.stat(ix, us || UNITS, [d], k || 'c', f); return s.n ? s.cum : ''; }, baby = Calc.units('yeonga');
-    return ds.map(function (d) { return [dm(d) + (Calc.isXmas(d) ? ' 성탄주일' : ''), [v(d, F.kid), v(d, F.kidR), v(d, F.par, 'c', baby), v(d, F.tea), v(d, F.nw), t.cum(UNITS, d)].concat(ITEMS.map(function (x, i) { return v(d, function (r) { return F.off(r, i); }, 'm'); }), [v(d, t.off, 'm')]), 0]; });
+    return ds.map(function (d) { return [dm(d) + (Calc.isXmas(d) ? ' 성탄예배' : ''), [v(d, F.kid), v(d, F.kidR), v(d, F.par, 'c', baby), v(d, F.tea), v(d, F.nw), t.cum(UNITS, d)].concat(ITEMS.map(function (x, i) { return v(d, function (r) { return F.off(r, i); }, 'm'); }), [v(d, t.off, 'm')]), 0]; });
   }
   var WEEK = [['학생 출석', 'n'], ['학생 재적', 'n'], ['영아부 부모', 'n'], ['교사', 'n'], ['새친구 등록', 'n'], ['새친구 누적', 'n']].concat(ITEMS.map(function (x) { return [x, 'n']; }), [['헌금 합계', 'n']]);
   function month(ix, y, m, today) {
@@ -520,7 +520,7 @@ const COLOR={yeonga:'#FFE28A',yua:'#FFCBA0',yuchi:'#FFC0E4',yunyeon:'#DCC8FF',ch
 const D=DEPTS.map(d=>({...d,p:COLOR[d.id]})),dById=Object.fromEntries(D.map(d=>[d.id,d])),uById=Object.fromEntries(UNITS.map(u=>[u.id,{...u,d:dById[u.dept]}]));
 const F=Calc.F,$=s=>document.querySelector(s),N=x=>+x||0,sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),copy=x=>JSON.parse(JSON.stringify(x));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const md=d=>`${+d.slice(5,7)}월 ${+d.slice(8)}일`,mdw=d=>md(d)+(Calc.isXmas(d)?' 성탄주일':' 주일'),nf=n=>Calc.whole(n).toLocaleString('ko-KR');
+const md=d=>`${+d.slice(5,7)}월 ${+d.slice(8)}일`,mdw=d=>md(d)+(Calc.isXmas(d)?' 성탄예배':' 주일'),nf=n=>Calc.whole(n).toLocaleString('ko-KR');
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const NOW=()=>Calc.current(today());
 /* 낸 보고를 고칠 수 있는 시각이 지났는지. 관리자가 대신 고칠 때는 막지 않는다. */
@@ -579,7 +579,7 @@ const bk=id=>S.px||'u-'+id;
 const te=c=>c.te?`<span class="te">(${esc(c.te)})</span>`:'';
 /* ---------- 선생님 화면 ---------- */
 const V={};
-V.home=()=>`<main class="home"><div class="w"><button class="adminb" data-go="admin">관리자</button><img class="logo" src="logo.png" width="104" height="43" alt="드림랜드"><h1>예배일지</h1><p class="sub" style="margin-top:6px">${NOW().slice(0,4)}년 ${md(NOW())}${Calc.isXmas(NOW())?' 성탄주일':' 주일, '+Calc.week(NOW())}</p><div id="nbox">${noticeBox()}</div>
+V.home=()=>`<main class="home"><div class="w"><button class="adminb" data-go="admin">관리자</button><img class="logo" src="logo.png" width="104" height="43" alt="드림랜드"><h1>예배일지</h1><p class="sub" style="margin-top:6px">${NOW().slice(0,4)}년 ${md(NOW())}${Calc.isXmas(NOW())?' 성탄예배':' 주일, '+Calc.week(NOW())}</p><div id="nbox">${noticeBox()}</div>
 <div class="stack">${D.map(d=>`<button class="tab" style="--p:${d.p}" data-go="${d.parts>1?'d-'+d.id:'u-'+d.id}"><b>${d.name}</b><i class="arr"></i></button>`).join('')}</div></div></main>`;
 V.d=id=>{const d=dById[id];return head(d.name,'','home',d.p)+`<main><div class="w parts">${UNITS.filter(u=>u.dept===id).map(u=>`<button class="tab" style="--p:${d.p}" data-go="u-${u.id}"><b>${u.part}부</b><i class="arr"></i></button>`).join('')}</div></main>`};
 V.u=id=>{const u=uById[id],d=NOW(),q=id+'|'+d,s=stat[q],say=(s,k)=>s[k]?'제출함':'미제출',st=k=>`<span class="st ${s&&s[k]?'up':''}" id="st-${k}">${s?say(s,k):''}</span>`,early=d>today();
@@ -669,7 +669,7 @@ const quiet=(title)=>head(title,'','admin')+`<main><div class="w"><p>${md(START)
 V.admin=()=>{const [d]=Y(+NOW().slice(0,4),''),s=NOW(),early=s>today(),no=d?UNITS.filter(u=>d.ix.none[u.id+'|'+s]).length:0,ms=d?Calc.missing(d.ix,UNITS,[s]).length:0,mv=d?Object.keys(d.sent||{}).sort().filter(x=>moved(d,x).length):[];
  return head('관리자',early?`${md(START)} 주일부터 시작합니다`:d?`${md(s)}, ${UNITS.length-no-ms}/${UNITS.length-no} 제출`:years[+s.slice(0,4)]?.fail?'제출 현황을 불러오지 못했습니다':'불러오는 중입니다','home')+`<main><div class="w">${mv.map(x=>`<button class="big" data-act="see" data-d="${x}" style="border-color:var(--down)"><div><b>${md(x)} 숫자가 바뀌었습니다</b><span>엑셀을 다시 받아 주세요.</span></div></button>`).join('')}${[['stats','주간 통계'],['month','월간 보고서'],['year','연간 보고서'],['log','주일별 기록'],['note','공지'],['ready','반 편성 현황'],['codes','권한 관리']].map(x=>`<button class="big" data-go="${x[0]}"><div><b>${x[1]}</b></div></button>`).join('')}<button class="txt" data-act="out">로그아웃</button></div></main>`};
 const report=(ix,d)=>{const t=(k,f,g)=>Calc.total(ix,UNITS,d,k,f,g),ms=Calc.missing(ix,UNITS,[d]),K=t('c',F.kid),P=t('c',F.par),gg=f=>`(남 ${nf(t('c',f,'m'))}, 여 ${nf(t('c',f,'f'))})`;
- return `[하남교회 주일학교] ${d.slice(0,4)}년 ${md(d)} (${Calc.isXmas(d)?'성탄주일':Calc.weekNo(d)+'주'})\n학생 출석 ${nf(K)}명 ${gg(F.kid)} / 재적 ${nf(t('c',F.kidR))}명\n영아부 부모 ${nf(P)}명 (학생 수와 별도)\n교사 ${nf(t('c',F.tea))}명 ${gg(F.tea)} / 재적 ${nf(t('c',F.teaR))}명\n새친구 등록 ${nf(t('c',F.nw))}명 ${gg(F.nw)} / 올해 누적 ${nf(Calc.cum(ix,UNITS,d,'c',F.nw))}명\n헌금 합계 ${nf(t('m',F.off))}원\n${ITEMS.map((n,i)=>`- ${n} ${nf(t('m',F.off,i))}원`).join('\n')}${ms.length?`\n※ 미제출: ${ms.map(x=>x.u.name+(x.c&&x.m?'':x.c?'(서기)':'(회계)')).join(', ')}`:''}`};
+ return `[하남교회 주일학교] ${d.slice(0,4)}년 ${md(d)} (${Calc.isXmas(d)?'성탄예배':Calc.weekNo(d)+'주'})\n학생 출석 ${nf(K)}명 ${gg(F.kid)} / 재적 ${nf(t('c',F.kidR))}명\n영아부 부모 ${nf(P)}명 (학생 수와 별도)\n교사 ${nf(t('c',F.tea))}명 ${gg(F.tea)} / 재적 ${nf(t('c',F.teaR))}명\n새친구 등록 ${nf(t('c',F.nw))}명 ${gg(F.nw)} / 올해 누적 ${nf(Calc.cum(ix,UNITS,d,'c',F.nw))}명\n헌금 합계 ${nf(t('m',F.off))}원\n${ITEMS.map((n,i)=>`- ${n} ${nf(t('m',F.off,i))}원`).join('\n')}${ms.length?`\n※ 미제출: ${ms.map(x=>x.u.name+(x.c&&x.m?'':x.c?'(서기)':'(회계)')).join(', ')}`:''}`};
 /* 서기일지가 다 들어온 주만 엑셀을 받을 수 있다. 예배 없음은 들어온 것으로 본다. */
 const waits=(ix,ds)=>Calc.missing(ix,UNITS,ds).filter(x=>x.c).length;
 const xl=(Q,d)=>{const ix=Q.ix,n=waits(ix,[d]),past=Calc.sundays(+d.slice(0,4),Calc.add(d,-1)),old=waits(ix,past),ch=moved(Q,d);
@@ -709,7 +709,7 @@ ${oddL.length?`<div class="box slim">${dt('odd',0,`<b class="dn">확인할 숫�
 ${whole&&!pre?xl(Q,d):''}
 <section class="more">${dt('t1',0,'<b>재적과 남녀</b><span></span>',`<table><thead><tr><th></th><th>전체</th><th>남</th><th>여</th></tr></thead><tbody>${row('학생 재적',F.kidR,'rz')+row('학생 출석',F.kid,'m')+(baby?`<tr><td>영아부 부모</td><td>${got('c',us.filter(u=>u.baby))?nf(P):'-'}</td><td></td><td></td></tr>`:'')+row('교사 재적',F.teaR,'rz')+row('교사 출석',F.tea,'m')+row('새친구 등록',F.nw,'m')}<tr><td>새친구 등록 누적</td>${G.map(g=>`<td>${nf(Calc.cum(ix,us,d,'c',F.nw,g))}</td>`).join('')}</tr></tbody></table>`)}${dt('t2',0,`<b>헌금 항목</b><span></span>`,got('m')?offT(i=>t('m',F.off,i),t('m',F.off)):'<p class="sub">아직 낸 회계일지가 없습니다.</p>')}${nl.length?dt('t3',0,`<b>새친구 명단</b><span class="sub">${nl.length}명</span>`,`<ul>${nl.map(([u,a])=>`<li>${esc(a.n)}<span>${u.name}${a.r?', '+esc(a.r):''}</span></li>`).join('')}</ul>`):''}${memo.length?dt('t4',0,`<b>특이사항</b><span class="sub">${memo.length}건</span>`,`<ul>${memo.map(u=>`<li><span>${u.name}</span>${esc(Calc.get(ix,u.id,d).memo)}</li>`).join('')}</ul>`):''}${whole&&!pre?dt('t5',0,'<b>금주 요약</b><span></span>',`<pre id="rep">${esc(report(ix,d))}</pre><button class="go" style="margin-top:12px" data-act="copy" data-of="rep">복사</button>`):''}</section></div></main>`};
 /* 주일별 기록: 고른 범위의 한 해를 주일마다 한 줄씩 */
-const days=l=>{const n=l.filter(d=>!Calc.extra(d)).length;return `주일 ${n}번${n<l.length?', 성탄주일':''}`};
+const days=l=>{const n=l.filter(d=>!Calc.extra(d)).length;return `주일 ${n}번${n<l.length?', 성탄예배':''}`};
 const line=(v,p,won)=>{const W=350,H=150,mx=Math.max(1,...v.filter(x=>x!=null)),n=v.length,X=i=>n<2?W/2:6+i*(W-12)/(n-1),Yy=x=>H-8-x/mx*(H-34);let run=[],out='';const end=()=>{if(run.length>1)out+=`<polyline points="${run.map(q=>q.join()).join(' ')}" fill="none" stroke="${p}" stroke-width="3" stroke-linejoin="round"/>`;run=[]};
  v.forEach((x,i)=>{if(x==null)return end();run.push([X(i).toFixed(1),Yy(x).toFixed(1)])});end();const pts=v.map((x,i)=>x==null||(n>26&&i<n-1&&v[i-1]!=null&&v[i+1]!=null)?'':`<circle cx="${X(i).toFixed(1)}" cy="${Yy(x).toFixed(1)}" r="4" fill="${p}"/>`).join('');
  return `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%" role="img" aria-label="주별 흐름, 가장 많은 주 ${nf(mx)}"><path d="M0 ${H-8}H${W}M0 26H${W}" stroke="var(--line)"/>${v.some(x=>x!=null)?`<text x="0" y="18" font-size="14" fill="var(--sub)">가장 많은 주 ${nf(Math.max(...v.filter(x=>x!=null)))}${won?'원':'명'}</text>`:''}${out}${pts}</svg>`};
@@ -723,7 +723,7 @@ V.log=()=>{const y=S.yy,[Q,w]=Y(y,'주일별 기록');if(!Q)return w;const ix=Q.
 const acts=g=>g.length?g.map(([t,l],i)=>dt('ev'+t,sum(g,x=>x[1].length)<7,`<b>${t}</b><span class="sub">${l.length}건</span>`,`<ul>${l.map(x=>`<li><span>${x[0]}</span>${esc(x[1])}</li>`).join('')}</ul>`)).join(''):'<p class="sub">아직 적은 내용이 없습니다.</p>';
 /* 영아부 부모는 영아부만 보고, 아이와 부모를 더한 평균은 화면에 보이는 두 평균을 더한 값으로 맞춘다 */
 const forF=(us,f)=>f===F.par?us.filter(u=>u.baby):us,statF=(ix,us,ds,k,f,g)=>{const s=Calc.stat(ix,forF(us,f),ds,k,f,g);if(f===F.all&&!g)s.avg=Calc.whole(Calc.stat(ix,us,ds,k,F.kid).avg)+Calc.whole(Calc.stat(ix,us,ds,k,F.par).avg);return s};
-const xmasL=(ix,us,ds)=>{const d=ds.find(x=>Calc.extra(x)),f=us.every(u=>u.baby)?F.all:F.kid;return d&&us.some(u=>Calc.has(ix,u.id,d,'c'))?`<p>성탄주일 출석 <b>${nf(Calc.total(ix,us,d,'c',f))}명</b></p>`:''};
+const xmasL=(ix,us,ds)=>{const d=ds.find(x=>Calc.extra(x)),f=us.every(u=>u.baby)?F.all:F.kid;return d&&us.some(u=>Calc.has(ix,u.id,d,'c'))?`<p>성탄예배 출석 <b>${nf(Calc.total(ix,us,d,'c',f))}명</b></p>`:''};
 const top2=(ix,us,ds,pv,w,pre)=>{const fam=us.every(u=>u.baby),fa=fam?F.all:F.kid,A=statF(ix,us,ds,'c',fa),O=statF(ix,us,ds,'m',F.off),Te=statF(ix,us,ds,'c',F.tea),Nw=statF(ix,us,ds,'c',F.nw),R=Calc.roll(ix,us,ds,F.kidR),df=(k,f,won)=>{if(!pv)return'';const a=statF(ix,us,ds,k,f),b=statF(ix,us,pv,k,f);return b.n&&a.n?diffT({v:a.avg,n:a.n},{v:b.avg,n:b.n},won,pre):''};
  return kpi([[`주 평균 ${fam?'출석 합계':'학생 출석'}`,A.n?nf(A.avg):'-',A.n?'명':'',df('c',fa),''],[w+' 헌금',O.n?nf(O.cum):'-',O.n?'원':'',O.n?`주 평균 ${nf(O.avg)}원`:'','']],[['학생 재적',R.n?nf(R.sum)+'명':'-',w==='월'?'이달 말':'현재'],['교사',Te.n?nf(Te.avg)+'명':'-','주 평균'],['새친구',nf(Nw.cum)+'명',w==='월'?'이달':'올해']])};
 const metric=(ix,us,ds,pv,name,k,f,open,won,gen)=>{us=forF(us,f);const a=statF(ix,us,ds,k,f),b=statF(ix,us,pv,k,f),un=won?'원':'명',lf=d=>us.filter(u=>!ix.none[u.id+'|'+d]&&!Calc.has(ix,u.id,d,k)).length,c=(d,g)=>(us.some(u=>Calc.has(ix,u.id,d,k))?nf(Calc.total(ix,us,d,k,f,g)):'-')+(!g&&lf(d)?`<span class="te">${us.length>1?lf(d)+'곳 ':''}미제출</span>`:'');
@@ -790,7 +790,7 @@ V.note=()=>{if(!note)return fetchTo({a:'notice'},x=>note={t:x.t,until:x.until||n
  return head('공지',note.live?'공지 중':'','admin')+`<main><div class="w"><section><h2><label for="nt">공지 내용</label></h2><textarea id="nt" data-note rows="4" maxlength="300" placeholder="예: 오늘 오후 1시 30분까지 제출해 주세요.">${esc(note.t)}</textarea></section>
 <section><h2>언제까지 띄울까요?</h2><div class="two pk">${B(a,'이번 주일')}${B(b,'다음 주일')}</div><button class="line pk1" style="width:100%" data-act="until" data-o="1" aria-pressed="${!!note.o}">다른 주일 고르기</button>${note.o?`<select id="until" aria-label="다른 주일" style="margin-top:10px">${Array.from({length:26},(_,i)=>Calc.add(b,7*(i+1))).map(d=>`<option value="${d}"${note.until===d?' selected':''}>${d.slice(0,4)}년 ${md(d)}</option>`).join('')}</select>`:''}</section>
 <button class="go" data-act="saveNote">${note.live?'수정하기':'띄우기'}</button>${note.live?'<button class="line" style="width:100%;margin-top:12px" data-act="offNote">공지 내리기</button>':''}</div></main>`};
-/* 주일(성탄주일 포함)마다 저절로 뜨는 안내. 마감 시각이 지나면 문구가 바뀐다. 관리자가 쓴 공지는 그 위에 따로 보이고, 일지 마감을 적은 공지만 겹치지 않게 숨긴다 */
+/* 주일(성탄예배 포함)마다 저절로 뜨는 안내. 마감 시각이 지나면 문구가 바뀐다. 관리자가 쓴 공지는 그 위에 따로 보이고, 일지 마감을 적은 공지만 겹치지 않게 숨긴다 */
 const noticeBox=()=>{const n=store.get('notice'),d=today(),on=Calc.isDay(d)&&d>=START,sq=x=>x.replace(/\s/g,''),own=n&&n.t&&n.until>=d&&!(on&&/일지/.test(n.t)&&new RegExp('(^|[^0-9])'+sq(Calc.lateAt()).slice(2)).test(sq(n.t))),B=(t,k)=>`<div class="nb ${k}">${t}</div>`;return(own?B(esc(n.t),'own'):'')+(on?(over(d)?B('아직 안 낸 일지는 지금 내 주세요.','late'):B(`오늘 ${Calc.lateAt()}까지 일지를 내 주세요.`,'')):'')};
 setInterval(()=>{const b=$('#nbox'),h=b&&noticeBox();if(b&&b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}},15e3);
 /* 명단 붙여 넣기. 표를 복사하면 칸이 탭으로 나뉜다. 읽은 이름은 보여 주기만 하고, 저장은 사람이 누른다. */
