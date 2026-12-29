@@ -99,7 +99,7 @@ ul{list-style:none;margin:0;padding:0}li{padding:9px 0;border-top:1px solid var(
 pre{white-space:pre-wrap;font:inherit;font-size:16px;margin:0;background:var(--soft);padding:14px 16px}
 .ed{display:grid;grid-template-columns:minmax(0,1fr) 62px 62px 44px;gap:8px;margin-bottom:8px;align-items:center}.ed input{padding:4px 8px}.ed .c{text-align:center}.ed .sub{text-align:center}.ed .sub:first-child{text-align:left}
 .ed button{height:48px;color:var(--down);font-size:15px;font-weight:500}
-.ab input:nth-child(2){grid-row:2;grid-column:1/-1}.ab{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}.ab:not(:has(button)) input{grid-column:1/-1}.ab button{color:var(--down);font-size:15px}
+.ab input:nth-child(2){grid-row:2;grid-column:1/-1}.ab{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}.ab button{color:var(--down);font-size:15px}
 .chk{display:flex;gap:10px;align-items:center;min-height:48px;margin:6px 0 10px}
 #toast{position:fixed;left:20px;right:20px;bottom:96px;max-width:600px;margin:0 auto;background:#141414;color:#fff;padding:14px 18px;font-weight:500;z-index:9;display:none;border:1px solid #fff}
 
@@ -109,7 +109,7 @@ td:first-child,summary .s{overflow-wrap:anywhere}td:not(:first-child){white-spac
 .sl{display:grid;grid-template-columns:86px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.sl>div:not(.np){display:flex;flex-wrap:wrap;gap:6px}.sl.adm1{grid-template-columns:1fr auto}.sl .np{grid-column:1/-1;display:grid;grid-template-columns:1fr 100px;gap:8px}.sl .line,.sl .go{padding-left:12px;padding-right:12px}
 .nm span{color:var(--sub);margin-left:8px;font-size:14px}.nm.arm,.nm.arm span{color:var(--down);border-color:var(--down)}
 #give:not([hidden]){position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:9}#give>div{background:var(--bg);width:100%;max-width:480px;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}#give p{margin:6px 0 18px}#give .line{width:100%;margin-top:10px}
-.nb1{text-align:left;font:inherit;color:inherit;min-height:44px;width:100%;overflow-wrap:anywhere;text-decoration:underline dotted;text-underline-offset:4px}.nb1 .te{display:inline-block;width:100%}.edc{margin:10px 0}.edc .f{grid-template-columns:44px minmax(0,1fr)}
+.nb1{text-align:left;font:inherit;color:inherit;min-height:44px;width:100%;overflow-wrap:anywhere;text-decoration:underline dotted;text-underline-offset:4px}.nb1 .te{display:inline-block;width:100%}.rzb{text-align:center}.edc{margin:10px 0}.edc .f{grid-template-columns:44px minmax(0,1fr)}
 .grab{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}.gr{display:flex;align-items:center;gap:8px;min-height:44px}.gr i{width:16px;height:11px;border-top:2px solid var(--sub);border-bottom:2px solid var(--sub);position:relative}.gr i:after{content:'';position:absolute;left:0;right:0;top:2.5px;border-top:2px solid var(--sub)}[data-row]{transition:transform .15s}[data-row].drag{transition:none;position:relative;z-index:3;background:var(--soft);box-shadow:0 4px 16px #0004}
 @media(prefers-reduced-motion:reduce){[data-row]{transition:none}}
 .quiet{width:100%;margin-top:12px}.need{color:var(--sub)}
@@ -617,13 +617,13 @@ ${dateRow()}
 <div class="n t rz"><b>재적</b><i>${N(f.t.mr)}</i><i>${N(f.t.fr)}</i><i>${N(f.t.mr)+N(f.t.fr)}</i></div>
 <div class="n t on"><b>출석</b>${q('t.ma',f.t.ma,'교사 남 출석')}${q('t.fa',f.t.fa,'교사 여 출석')}${tc('t')}<div class="warn" data-w="t" hidden></div></div></section>
 <section class="pan kid ${u.baby?'by':''}"><h2>학생현황</h2>${top(['반 이름<br>(교사명)','재적',...(u.baby?['<strong>아이<br>남</strong>','<strong>아이<br>여</strong>','<strong>부모</strong>']:['<strong>출석<br>남</strong>','<strong>출석<br>여</strong>']),'<strong>계</strong>'])}
-${f.cl.map((c,i)=>ed&&ed.i===i?edBox():`<div class="n" data-row="${i}"><b>${now?`<button class="nb1 grab" data-act="edc" data-i="${i}" aria-label="${esc(c.name)} 고치기">${esc(c.name)}${te(c)}</button>`:esc(c.name)+te(c)}</b><i class="rz">${N(c.mr)+N(c.fr)}</i>${q(`cl.${i}.ma`,c.ma,c.name+' 남 출석')}${q(`cl.${i}.fa`,c.fa,c.name+' 여 출석')}${u.baby?q(`cl.${i}.pa`,c.pa,c.name+' 부모 출석'):''}${tc(i)}<div class="warn" data-w="${i}" hidden></div></div>`).join('')}
+${f.cl.map((c,i)=>ed&&ed.i===i?edBox():`<div class="n" data-row="${i}"><b>${now?`<button class="nb1 grab" data-act="edc" data-i="${i}" aria-label="${esc(c.name)} 고치기">${esc(c.name)}${te(c)}</button>`:esc(c.name)+te(c)}</b><i class="rz">${now?`<button class="nb1 rzb" data-act="edr" data-i="${i}" aria-label="${esc(c.name)} 재적 고치기">${N(c.mr)+N(c.fr)}</button>`:N(c.mr)+N(c.fr)}</i>${q(`cl.${i}.ma`,c.ma,c.name+' 남 출석')}${q(`cl.${i}.fa`,c.fa,c.name+' 여 출석')}${u.baby?q(`cl.${i}.pa`,c.pa,c.name+' 부모 출석'):''}${tc(i)}<div class="warn" data-w="${i}" hidden></div></div>`).join('')}
 ${now&&ed&&ed.i<0?edBox():''}
 <div class="sumr" id="sumr"></div>
 ${now?`<div class="two" style="margin:14px 0 8px"><button class="line" data-act="edc">+ 반 추가</button><button class="line" data-go="r-${id}">${roT(u.id)}</button></div><p class="hint">새친구반은 등록하지 않습니다.</p>`:''}</section>
 <section class="pan"><h2>${now?'오늘 ':''}새친구 등록</h2>${top(['구분','','남','여','계'])}
 <div class="n t"><b>등록 인원</b>${q('nw.m',f.nw.m,'새친구 등록 남')}${q('nw.f',f.nw.f,'새친구 등록 여')}${tc('nw')}</div><div id="nl"></div></section>
-<section class="pan"><h2>결석교사 및 사유</h2>${(f.abs.length?f.abs:(f.abs=[{n:'',r:''}])).map((a,i)=>`<div class="ab"><input id="ab-${i}-n" data-t="abs.${i}.n" value="${esc(a.n)}" placeholder="이름" maxlength="40" aria-label="결석 교사 이름"><input id="ab-${i}-r" data-t="abs.${i}.r" value="${esc(a.r)}" placeholder="사유" maxlength="100" aria-label="결석 사유">${f.abs.length>1?`<button data-act="abdel" data-i="${i}">빼기</button>`:''}</div>`).join('')}<button class="line" data-act="abadd">+ 추가</button></section>
+<section class="pan"><h2>결석교사 및 사유</h2>${(f.abs.length?f.abs:(f.abs=[{n:'',r:''}])).map((a,i)=>`<div class="ab"><input id="ab-${i}-n" data-t="abs.${i}.n" value="${esc(a.n)}" placeholder="이름" maxlength="40" aria-label="결석 교사 이름"><input id="ab-${i}-r" data-t="abs.${i}.r" value="${esc(a.r)}" placeholder="사유" maxlength="100" aria-label="결석 사유"><button data-act="abdel" data-i="${i}" aria-label="${i+1}번째 결석 교사 빼기">빼기</button></div>`).join('')}<button class="line" data-act="abadd">+ 추가</button></section>
 <section class="pan"><h2>2부순서·특별활동</h2><input id="ev" data-t="ev" value="${esc(f.ev)}" maxlength="200" aria-label="2부순서·특별활동"></section>
 <section class="pan" style="margin-bottom:0"><h2>특이사항</h2><input id="memo" data-t="memo" value="${esc(f.memo)}" maxlength="500" aria-label="특이사항"></section></div></main>
 <div class="bar"><div class="w"><div id="tot"></div><button class="go" data-act="subc" data-id="${id}">${l.rec?'다시 제출':'제출'}</button></div></div>`};
@@ -847,11 +847,12 @@ const act={
  retry(){const [p,a]=parts();if(a)Object.keys(L).forEach(k=>delete L[k]);Object.keys(years).forEach(y=>years[y].fail&&delete years[y]);who=null;draw()},
  forget(e){[seq,ahead].forEach(o=>Object.keys(o).forEach(q=>delete o[q]));['c','m'].forEach(k=>drop(e.id,k));['c','m'].forEach(k=>drop(e.id,k));draw();toast('기억된 이름을 지웠습니다.')},
  cladd(){ro.cl.push({name:'',te:'',mr:'',fr:''});keepRo();draw()},
- cldel(e){if(ro.cl.length<2)return toast('반은 하나 이상 있어야 합니다.');ro.cl.splice(+e.i,1);keepRo();draw()},
+ cldel(e){ro.cl.splice(+e.i,1);if(!ro.cl.length)ro.cl.push({name:'',te:'',mr:'',fr:''});keepRo();draw()},
  saver(e,b){const id=e.id,n=ro.cl.map(c=>c.name.replace(/\s+/g,' ').trim());if(n.some(x=>!x))return toast('반 이름을 적어 주세요.');if(n.some(isNc))return toast(NCMSG);if(new Set(n).size<n.length)return toast('반 이름이 같은 반이 있습니다. 다르게 적어 주세요.');const mine=ro;if(!mine.blank&&(!sum(mine.cl,c=>N(c.mr)+N(c.fr))||!(N(mine.t.mr)+N(mine.t.fr)))){mine.blank=1;return toast((sum(mine.cl,c=>N(c.mr)+N(c.fr))?'교사':'학생')+' 재적이 비어 있습니다. 맞으면 한 번 더 눌러 주세요.')}
   saveRos(b,id,mine.base,{t:[N(mine.t.mr),N(mine.t.fr)],cl:mine.cl.map((c,i)=>({...c,name:n[i]}))},(q,here)=>{store.set('ro-'+id,null);toast('반 편성을 저장했습니다.');if(here){const to=from||S.px||'c-'+id,re=fromRe;from='';ro=null;go(to);if(re&&to[0]==='c'&&L[q]?.rec){setTimeout(()=>{redo=true;draw()},60)}}})},
  edc(e){const i=e.i===undefined?-1:+e.i,f=cur(),r=L[dk(parts()[1],'c')].ros,c=i<0?null:r.cl.find(x=>x.name===f.cl[i].name);if(i>=0&&!c)return toast('반 편성 고치기에서 바꿔 주세요.');
-  ed=i<0?{i,name:'',te:'',mr:'',fr:''}:{i,was:c.name,name:c.name,te:c.te,mr:c.v[0],fr:c.v[1]};draw();const x=$('#e-name');x.focus({preventScroll:true});x.select();x.closest('.edc').scrollIntoView({block:'center'})},
+  ed=i<0?{i,name:'',te:'',mr:'',fr:''}:{i,was:c.name,name:c.name,te:c.te,mr:c.v[0],fr:c.v[1]};draw();const x=$(e.f||'#e-name');x.focus({preventScroll:true});x.select();x.closest('.edc').scrollIntoView({block:'center'})},
+ edr(e){act.edc({i:e.i,f:'#e-mr'})},
  edx(){ed=null;draw()},
  eds(e,b){const id=parts()[1],r=L[dk(id,'c')].ros,nm=ed.name.replace(/\s+/g,' ').trim(),add1=ed.i<0;if(!nm)return toast('반 이름을 적어 주세요.');if(isNc(nm))return toast(NCMSG);if(r.cl.some(c=>c.name===nm&&c.name!==ed.was))return toast('이름이 같은 반이 있습니다. 다르게 적어 주세요.');
   const cl=r.cl.map(c=>({name:c.name,was:c.name,te:c.te,mr:c.v[0],fr:c.v[1]})),x={...ed,name:nm};if(add1)cl.push(x);else cl[cl.findIndex(c=>c.name===ed.was)]=x;
